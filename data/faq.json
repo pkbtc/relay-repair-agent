@@ -1,0 +1,26 @@
+[
+  {
+    "id":"inspection",
+    "questions":["What is the inspection fee?","How much is the visit charge?","जाँच का शुल्क कितना है?","विजिट फीस कितनी है?"],
+    "en":"The inspection fee is ₹299. Parts and labour are extra.",
+    "hi":"जाँच का शुल्क ₹299 है। पुर्जों और श्रम का खर्च अलग है।"
+  },
+  {
+    "id":"hours",
+    "questions":["What are your service hours?","When do technicians visit?","आपके काम के घंटे क्या हैं?"],
+    "en":"Visits run from 9 AM to 6 PM, with a break from 1 to 2 PM.",
+    "hi":"विज़िट सुबह 9 से शाम 6 बजे तक होती हैं। दोपहर 1 से 2 बजे तक अवकाश है।"
+  },
+  {
+    "id":"payment",
+    "questions":["Can I pay by UPI?","Which payment methods do you accept?","क्या मैं नकद भुगतान कर सकता हूँ?"],
+    "en":"We accept cash and UPI after the visit.",
+    "hi":"विज़िट के बाद नकद और UPI से भुगतान कर सकते हैं।"
+  },
+  {
+    "id":"cancellation",
+    "questions":["Is there a cancellation fee?","How much does cancellation cost?","रद्द करने का शुल्क कितना है?"],
+    "en":"Cancellation before dispatch is free. After dispatch, a coordinator must check.",
+    "hi":"तकनीशियन के निकलने से पहले रद्द करना मुफ़्त है। उसके बाद टीम को जाँच करनी होगी।"
+  }
+]

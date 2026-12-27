@@ -1,0 +1,26 @@
+{
+  "name": "relay-repair-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "demo": "node src/server.js --demo",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "cases": "node scripts/cases.js",
+    "trace": "node --env-file-if-exists=.env scripts/trace.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@huggingface/transformers": "^3.8.1",
+    "@langchain/core": "1.5.7",
+    "@langchain/langgraph": "1.8.2",
+    "@langchain/ollama": "1.3.2",
+    "langsmith": "0.16.2",
+    "mongodb": "^7.0.0",
+    "mongodb-memory-server-core": "12.1.0",
+    "pg": "^8.16.0",
+    "zod": "^4.1.0"
+  }
+}

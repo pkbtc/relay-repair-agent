@@ -1,0 +1,10 @@
+{"input":"AC is not cooling, near City Mall, 9 AM","output":{"language":"en","problem":"AC is not cooling","landmark":"City Mall","preferredSlot":"9–11 AM"}}
+{"input":"फ्रिज ठंडा नहीं कर रहा है, मंदिर के पास, शाम 4 बजे","output":{"language":"hi","problem":"फ्रिज ठंडा नहीं कर रहा है","landmark":"मंदिर","preferredSlot":"4–6 PM"}}
+{"input":"Washer leaking, opposite Green Park, 11 AM","output":{"language":"en","problem":"Washer leaking","landmark":"Green Park","preferredSlot":"11 AM–1 PM"}}
+{"input":"मशीन चालू नहीं हो रही है, बैंक के सामने, दोपहर 2 बजे","output":{"language":"hi","problem":"मशीन चालू नहीं हो रही है","landmark":"बैंक","preferredSlot":"2–4 PM"}}
+{"input":"Microwave not heating, beside Metro Gate, 4-6 PM","output":{"language":"en","problem":"Microwave not heating","landmark":"Metro Gate","preferredSlot":"4–6 PM"}}
+{"input":"पानी टपक रहा है, स्कूल के पास, सुबह 9 बजे","output":{"language":"hi","problem":"पानी टपक रहा है","landmark":"स्कूल","preferredSlot":"9–11 AM"}}
+{"input":"AC is leaking, near Lotus Tower, sometime after lunch","output":{"language":"en","problem":"AC is leaking","landmark":"Lotus Tower","preferredSlot":null}}
+{"input":"बहुत आवाज आ रही है, डाकघर के पीछे, सुबह 11 बजे","output":{"language":"hi","problem":"बहुत आवाज आ रही है","landmark":"डाकघर","preferredSlot":"11 AM–1 PM"}}
+{"input":"Fridge not working, 2 PM","output":{"language":"en","problem":"Fridge not working","landmark":null,"preferredSlot":"2–4 PM"}}
+{"input":"मशीन घूम नहीं रही है, पार्क के पास, शाम 5 बजे","output":{"language":"hi","problem":"मशीन घूम नहीं रही है","landmark":"पार्क","preferredSlot":"4–6 PM"}}

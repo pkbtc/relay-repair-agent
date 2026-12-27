@@ -1,0 +1,64 @@
+[
+  {
+    "runName": "Confirmed • Hindi details",
+    "outcome": {
+      "_id": "b69b15c9-e781-483c-b04c-a10f2048caf1",
+      "day": "2026-12-28",
+      "faq": null,
+      "key": "1",
+      "route": [
+        "calling",
+        "detail",
+        "decision"
+      ],
+      "details": {
+        "problem": "एसी ठंडा नहीं कर रहा है",
+        "landmark": "बाजार",
+        "language": "hi",
+        "preferredSlot": "9–11 AM"
+      },
+      "visitId": 1,
+      "customer": "Aarav Mehta",
+      "decision": {
+        "reason": "Details complete. Customer accepted the booked window.",
+        "status": "confirmed",
+        "handoff": false,
+        "message": "विज़िट की पुष्टि हो गई है, 9–11 AM.",
+        "priority": "normal"
+      },
+      "createdAt": "2026-12-27T13:59:54.822Z",
+      "transcript": [
+        {
+          "role": "agent",
+          "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "role": "customer",
+          "text": "Pressed 1"
+        },
+        {
+          "role": "agent",
+          "text": "Thanks for confirming. What’s the appliance problem, a nearby landmark and your preferred time? You can reply in Hindi or English."
+        },
+        {
+          "role": "customer",
+          "text": "एसी ठंडा नहीं कर रहा है, बाजार के पास, सुबह 9 बजे"
+        },
+        {
+          "role": "agent",
+          "text": "विज़िट की पुष्टि हो गई है, 9–11 AM."
+        }
+      ]
+    },
+    "url": null
+  },
+  {
+    "runName": "Failed delivery • injected Mongo outage",
+    "outcome": {
+      "error": "Simulated MongoDB delivery outage",
+      "pending": 1,
+      "pendingAfterReplay": 0
+    },
+    "url": null
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"label":"Wrong key","key":"7","reply":"","expected":"wrong_key"},
+  {"label":"No answer","key":"none","reply":"","expected":"no_answer"},
+  {"label":"Changed mind","key":"1","reply":"Actually, I will not be home","expected":"cancelled"},
+  {"label":"Vague time","key":"3","reply":"Come sometime after lunch, maybe","expected":"review"},
+  {"label":"Full time slot","key":"3","reply":"AC not cooling, near City Mall, 11 AM to 1 PM","expected":"review"},
+  {"label":"Safety risk","key":"1","reply":"There is a burning smell from the appliance","expected":"urgent"},
+  {"label":"Unknown cost","key":"1","reply":"How much will the repair cost?","expected":"review"},
+  {"label":"Opt out","key":"1","reply":"Do not call me again","expected":"opted_out"}
+]

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · Repair dispatch</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="logo">
+          <svg
+            viewBox="0 0 40 40"
+            width="36"
+            fill="none"
+            stroke="white"
+            stroke-linecap="round"
+            stroke-width="3.4"
+          >
+            <rect width="40" height="40" rx="12" fill="#126454" stroke="none" />
+            <path d="M9 18v5m5.5-11v15M20 8v24m5.5-17v13M31 17v5" /></svg
+          >Relay
+        </div>
+        <nav>
+          <button data-tab="desk" class="active">Dispatch</button
+          ><button data-tab="history">Call log</button
+          ><button data-tab="handoffs">Human review <b id="badge">0</b></button>
+        </nav>
+        <div class="right">
+          <button id="db"><i data-icon="db"></i> Data explorer</button
+          ><span class="avatar">PK</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <div id="date"></div>
+          <h1>Tomorrow’s visits</h1>
+        </div>
+        <div class="right">
+          <button id="reset" hidden>Reset demo</button
+          ><span class="online"><em></em> Local simulation</span>
+        </div>
+      </div>
+      <section id="desk">
+        <div class="left">
+          <div class="card board">
+            <div class="cardhead">
+              <h2>Technician schedule</h2>
+              <span class="count" id="total"></span>
+            </div>
+            <div id="grid"></div>
+            <div class="legend">
+              <span><em></em>Pending</span><span><em class="confirmed"></em>Confirmed</span
+              ><span><em class="review"></em>Review</span
+              ><span><em class="urgent"></em>Urgent</span>
+            </div>
+          </div>
+          <div class="card wait">
+            <div class="cardhead">
+              <h2>Waiting list <b id="waitcount"></b></h2>
+              <small>First in, first offered</small>
+            </div>
+            <div id="waiting"></div>
+          </div>
+        </div>
+        <aside class="card">
+          <div class="cardhead">
+            <h2><i data-icon="phone"></i> Call simulator</h2>
+            <button id="voice" title="Read prompt aloud" aria-label="Read prompt aloud">
+              <i data-icon="volume"></i>
+            </button>
+          </div>
+          <div id="sim"></div>
+        </aside>
+      </section>
+      <section id="logs" class="card" hidden></section>
+      <footer>
+        Relay &nbsp; / &nbsp; Repair operations
+        <span>Mock data only &nbsp; · &nbsp; Asia/Kolkata</span>
+      </footer>
+    </main>
+    <dialog>
+      <div class="cardhead">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="modal"></div>
+    </dialog>
+    <div role="alert" id="alert" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
