@@ -90,6 +90,10 @@ test('FAQ answers in both languages and declines unsupported topics', async () =
   assert.match((await run('1', 'What is the inspection fee?')).decision.message, /299/)
   assert.match((await run('1', 'जाँच का शुल्क कितना है?')).decision.message, /299/)
   assert.equal((await run('1', 'Is the repair covered by a warranty?')).faq.source, null)
+  for (const reply of ['Can I cancel my visit?', 'Do not cancel my visit', 'I might not be home']) {
+    assert.notEqual((await run('1', reply)).decision.status, 'cancelled')
+  }
+  assert.equal((await store.snapshot()).waiting.length, 4)
 })
 test('ten JSONL examples match the local extractor', async () => {
   const lines = (await readFile('data/training.jsonl', 'utf8')).trim().split('\n')

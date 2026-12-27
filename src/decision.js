@@ -11,6 +11,9 @@ export const choice = {
 }
 
 export function flags(text) {
+  const question =
+    /\?|^(how much|what|can i|when|is there|do you|क्या|कितना)|कितन[ाी]|price|fee|cost/i.test(text)
+  const uncertain = /maybe|might|if i|do not cancel|don['’]?t cancel|शायद|रद्द मत/i.test(text)
   return {
     stop: /do not call|don['’]?t call|stop calling|never call|no more calls|कॉल मत|फोन मत|कॉल न करें|फोन न करें|call mat/i.test(
       text,
@@ -19,13 +22,13 @@ export function flags(text) {
       /burning|smell of gas|gas leak|electric shock|sparks?|smoke|fire\b|जलने|धुआँ|धुआं|चिंगारी|करंट|jalne/i.test(
         text,
       ),
-    away: /not (?:be )?(?:at )?home|won['’]?t be (?:at )?home|not available|cancel (?:my|the|it)|घर पर नहीं|घर पे नहीं|रद्द कर/i.test(
-      text,
-    ),
-    question:
-      /\?|^(how much|what|can i|when|is there|do you|क्या|कितना)|कितन[ाी]|price|fee|cost/i.test(
+    away:
+      !question &&
+      !uncertain &&
+      /not (?:be )?(?:at )?home|won['’]?t be (?:at )?home|not available|cancel (?:my|the|it)|घर पर नहीं|घर पे नहीं|रद्द कर/i.test(
         text,
       ),
+    question,
   }
 }
 

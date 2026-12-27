@@ -41,7 +41,10 @@ try {
       ? {
           ...store,
           flush: async () => {
-            throw Error('Simulated MongoDB delivery outage')
+            const failure = Error('Simulated MongoDB delivery outage')
+            // The trace is public. Keep the failure, omit local filesystem paths.
+            failure.stack = 'Error: ' + failure.message + '\n    at deliver (injected outage)'
+            throw failure
           },
         }
       : store
