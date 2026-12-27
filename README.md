@@ -4,7 +4,7 @@
 
 Ten households have a booking tomorrow. Three technicians have four windows each. Four customers are waiting. Relay records keypad choices, interprets Hindi or English replies and updates the schedule without assigning the same technician twice.
 
-[Three-minute demo](https://github.com/pkbtc/relay-repair-agent/raw/refs/heads/main/docs/Relay-demo.mp4) · [Agent flow](#agent-flow) · [Integration design](output/pdf/Integration-design.pdf) · [Eight case results](docs/results.md) · [Training examples](data/training.jsonl) · [Tracing](#langsmith)
+[Three-minute demo](https://github.com/pkbtc/relay-repair-agent/raw/refs/heads/main/docs/Relay-demo.mp4) · [Agent flow](#agent-flow) · [Integration design](output/pdf/Integration-design.pdf) · [Eight case results](docs/results.md) · [Training examples](data/training.jsonl) · [LangSmith traces and recorded steps](docs/trace-report.md)
 
 ![Dispatch board with the ten initial visits, two openings and four waiting customers](docs/dispatch.png)
 
@@ -80,6 +80,8 @@ The [allocator](src/decision.js) serializes changes with a schedule table lock f
 The SQL transaction saves a pending document in an outbox. [Delivery](src/storage.js) upserts the document in MongoDB using the attempt UUID, then removes the outbox row. A retry with the same UUID reuses the original outcome. A failed delivery is retried on startup, the next state read or another call. The test suite injects an outage between commit and delivery. This establishes eventual consistency across the two stores.
 
 ## LangSmith
+
+Open the [successful Hindi confirmation](https://aws.smith.langchain.com/public/2193a3e5-f40e-42b8-bd63-3d21c981cf7c/r) or the [failed MongoDB delivery](https://aws.smith.langchain.com/public/2733f66d-f5ff-460f-a86f-4b7bcd947a60/r). If the hosted viewer is unavailable, the [trace report](docs/trace-report.md) includes the recorded steps, timings and error from both public runs.
 
 The ordinary demo runs locally. To publish just two synthetic traces, follow the [LangSmith key guide](https://docs.langchain.com/langsmith/create-account-api-key), put a token with permission to read and share runs in `.env` as `LANGSMITH_API_KEY=...`, then run `npm run trace`. The [script](scripts/trace.js) checks the recorded status before creating public links and writes them to `docs/traces.md`. Use the matching regional endpoint if needed. Do not commit the token. The [Developer plan](https://www.langchain.com/pricing) includes a free trace allowance.
 

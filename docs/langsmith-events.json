@@ -1,0 +1,236 @@
+[
+  {
+    "url": "https://aws.smith.langchain.com/public/2193a3e5-f40e-42b8-bd63-3d21c981cf7c/r",
+    "rootId": "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+    "steps": [
+      {
+        "id": "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+        "name": "Confirmed • Hindi details",
+        "parents": [],
+        "start": "2026-12-27T15:05:05.646001Z",
+        "end": "2026-12-27T15:05:06.945Z",
+        "status": "success",
+        "latency_seconds": 1.2989988327026367
+      },
+      {
+        "id": "01a2b808-ab9a-74ff-9e92-5fd6e80e58d0",
+        "name": "__start__",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+        ],
+        "start": "2026-12-27T15:05:05.690002Z",
+        "end": "2026-12-27T15:05:05.692Z",
+        "status": "success",
+        "latency_seconds": 0.0019979476928710938
+      },
+      {
+        "id": "01a2b808-ab9f-7349-8532-bc836316e8bc",
+        "name": "calling",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+        ],
+        "start": "2026-12-27T15:05:05.695003Z",
+        "end": "2026-12-27T15:05:05.706Z",
+        "status": "success",
+        "latency_seconds": 0.01099705696105957
+      },
+      {
+        "id": "01a2b808-aba9-7775-8165-87daf5c5fd65",
+        "name": "RunnableLambda",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-ab9f-7349-8532-bc836316e8bc"
+        ],
+        "start": "2026-12-27T15:05:05.705004Z",
+        "end": "2026-12-27T15:05:05.706Z",
+        "status": "success",
+        "latency_seconds": 0.0009961128234863281
+      },
+      {
+        "id": "01a2b808-abac-74ba-a28d-bca3fc0486e8",
+        "name": "detail",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+        ],
+        "start": "2026-12-27T15:05:05.708005Z",
+        "end": "2026-12-27T15:05:06.907Z",
+        "status": "success",
+        "latency_seconds": 1.1989951133728027
+      },
+      {
+        "id": "01a2b808-abb1-77eb-a057-e76db2d2579d",
+        "name": "RunnableSequence",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-abac-74ba-a28d-bca3fc0486e8"
+        ],
+        "start": "2026-12-27T15:05:05.713006Z",
+        "end": "2026-12-27T15:05:06.906Z",
+        "status": "success",
+        "latency_seconds": 1.1929938793182373
+      },
+      {
+        "id": "01a2b808-abb1-77eb-a057-e85610c7150d",
+        "name": "ChatPromptTemplate",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
+          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+        ],
+        "start": "2026-12-27T15:05:05.713007Z",
+        "end": "2026-12-27T15:05:05.716Z",
+        "status": "success",
+        "latency_seconds": 0.0029931068420410156
+      },
+      {
+        "id": "01a2b808-abb5-765e-a9de-c69376f10c32",
+        "name": "MiniLM symptom classification and span extraction",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
+          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+        ],
+        "start": "2026-12-27T15:05:05.717008Z",
+        "end": "2026-12-27T15:05:06.902Z",
+        "status": "success",
+        "latency_seconds": 1.1849918365478516
+      },
+      {
+        "id": "01a2b808-b057-72fd-9c7e-1968952b4114",
+        "name": "StructuredOutputParser",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
+          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+        ],
+        "start": "2026-12-27T15:05:06.903009Z",
+        "end": "2026-12-27T15:05:06.905Z",
+        "status": "success",
+        "latency_seconds": 0.0019910335540771484
+      },
+      {
+        "id": "01a2b808-b05d-753c-9185-4f436ae5cfa4",
+        "name": "decision",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+        ],
+        "start": "2026-12-27T15:05:06.91001Z",
+        "end": "2026-12-27T15:05:06.924Z",
+        "status": "success",
+        "latency_seconds": 0.013989925384521484
+      },
+      {
+        "id": "01a2b808-b06a-724a-9caf-14873732c533",
+        "name": "RunnableLambda",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+          "01a2b808-b05d-753c-9185-4f436ae5cfa4"
+        ],
+        "start": "2026-12-27T15:05:06.922011Z",
+        "end": "2026-12-27T15:05:06.923Z",
+        "status": "success",
+        "latency_seconds": 0.0009891986846923828
+      },
+      {
+        "id": "01a2b808-b06d-73a8-9ea8-8e63d430b6fd",
+        "name": "deliver",
+        "parents": [
+          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+        ],
+        "start": "2026-12-27T15:05:06.925012Z",
+        "end": "2026-12-27T15:05:06.941Z",
+        "status": "success",
+        "latency_seconds": 0.015987873077392578
+      }
+    ],
+    "input_preview": "{\"id\":\"c0ea247f-bc5f-4610-a2a7-2390e3730c4f\",\"key\":\"1\",\"reply\":\"एसी ठंडा नहीं कर रहा है, बाजार के पास, सुबह 9 बजे\",\"visitId\":1}",
+    "output_preview": "{\"details\":{\"landmark\":\"बाजार\",\"language\":\"hi\",\"preferredSlot\":\"9–11 AM\",\"problem\":\"एसी ठंडा नहीं कर रहा है\"},\"input\":{\"id\":\"c0ea247f-bc5f-4610-a2a..."
+  },
+  {
+    "url": "https://aws.smith.langchain.com/public/2733f66d-f5ff-460f-a86f-4b7bcd947a60/r",
+    "rootId": "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
+    "steps": [
+      {
+        "id": "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
+        "name": "Failed delivery • injected Mongo outage",
+        "parents": [],
+        "start": "2026-12-27T15:05:14.241001Z",
+        "end": "2026-12-27T15:05:14.268Z",
+        "status": "error",
+        "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
+        "latency_seconds": 0.02699899673461914
+      },
+      {
+        "id": "01a2b808-cd04-76f9-9c28-590014f583f9",
+        "name": "__start__",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+        ],
+        "start": "2026-12-27T15:05:14.244002Z",
+        "end": "2026-12-27T15:05:14.246Z",
+        "status": "success",
+        "latency_seconds": 0.0019979476928710938
+      },
+      {
+        "id": "01a2b808-cd08-77ac-ab20-3698e47b8a26",
+        "name": "calling",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+        ],
+        "start": "2026-12-27T15:05:14.248003Z",
+        "end": "2026-12-27T15:05:14.252Z",
+        "status": "success",
+        "latency_seconds": 0.003997087478637695
+      },
+      {
+        "id": "01a2b808-cd0b-75ef-a887-b5a8e3e4afb8",
+        "name": "RunnableLambda",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
+          "01a2b808-cd08-77ac-ab20-3698e47b8a26"
+        ],
+        "start": "2026-12-27T15:05:14.251004Z",
+        "end": "2026-12-27T15:05:14.252Z",
+        "status": "success",
+        "latency_seconds": 0.0009961128234863281
+      },
+      {
+        "id": "01a2b808-cd0e-734c-a0aa-d99865a02f64",
+        "name": "decision",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+        ],
+        "start": "2026-12-27T15:05:14.254005Z",
+        "end": "2026-12-27T15:05:14.263Z",
+        "status": "success",
+        "latency_seconds": 0.00899505615234375
+      },
+      {
+        "id": "01a2b808-cd16-746c-808c-9e2580b17940",
+        "name": "RunnableLambda",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
+          "01a2b808-cd0e-734c-a0aa-d99865a02f64"
+        ],
+        "start": "2026-12-27T15:05:14.262006Z",
+        "end": "2026-12-27T15:05:14.263Z",
+        "status": "success",
+        "latency_seconds": 0.000993967056274414
+      },
+      {
+        "id": "01a2b808-cd19-70cc-a773-3e3a6cff100d",
+        "name": "deliver",
+        "parents": [
+          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+        ],
+        "start": "2026-12-27T15:05:14.265007Z",
+        "end": "2026-12-27T15:05:14.267Z",
+        "status": "error",
+        "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
+        "latency_seconds": 0.001992940902709961
+      }
+    ],
+    "input_preview": "{\"id\":\"a78955cf-3fb5-4721-9776-55ab441989f6\",\"key\":\"2\",\"visitId\":2}",
+    "output_preview": ""
+  }
+]
