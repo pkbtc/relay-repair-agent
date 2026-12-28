@@ -1,236 +1,698 @@
 [
   {
-    "url": "https://aws.smith.langchain.com/public/2193a3e5-f40e-42b8-bd63-3d21c981cf7c/r",
-    "rootId": "c06bc37d-dfcd-4311-9216-e96e6d5935da",
+    "url": "https://aws.smith.langchain.com/public/5021c859-4ec3-491b-badc-51569323b9df/r",
+    "rootId": "d1b9ce12-71fd-4777-bad9-66596fe3435b",
     "steps": [
       {
-        "id": "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-        "name": "Confirmed • Hindi details",
+        "id": "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+        "name": "Hindi confirmation in three turns",
         "parents": [],
-        "start": "2026-12-27T15:05:05.646001Z",
-        "end": "2026-12-27T15:05:06.945Z",
+        "start": "2026-12-28T15:31:31.976001Z",
+        "end": "2026-12-28T15:31:33.119Z",
         "status": "success",
-        "latency_seconds": 1.2989988327026367
+        "latency_seconds": 1.1429989337921143
       },
       {
-        "id": "01a2b808-ab9a-74ff-9e92-5fd6e80e58d0",
+        "id": "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+        "name": "Turn 1",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b"
+        ],
+        "start": "2026-12-28T15:31:32.012002Z",
+        "end": "2026-12-28T15:31:33.061Z",
+        "status": "success",
+        "latency_seconds": 1.0489981174468994
+      },
+      {
+        "id": "01a2bd47-3c33-7060-bc63-4c2cf8561ff3",
         "name": "__start__",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f"
         ],
-        "start": "2026-12-27T15:05:05.690002Z",
-        "end": "2026-12-27T15:05:05.692Z",
+        "start": "2026-12-28T15:31:32.019003Z",
+        "end": "2026-12-28T15:31:32.021Z",
         "status": "success",
-        "latency_seconds": 0.0019979476928710938
+        "latency_seconds": 0.0019969940185546875
       },
       {
-        "id": "01a2b808-ab9f-7349-8532-bc836316e8bc",
+        "id": "01a2bd47-3c37-71e3-92d4-2da9416ebe98",
         "name": "calling",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f"
         ],
-        "start": "2026-12-27T15:05:05.695003Z",
-        "end": "2026-12-27T15:05:05.706Z",
+        "start": "2026-12-28T15:31:32.023004Z",
+        "end": "2026-12-28T15:31:32.029Z",
         "status": "success",
-        "latency_seconds": 0.01099705696105957
+        "latency_seconds": 0.005995988845825195
       },
       {
-        "id": "01a2b808-aba9-7775-8165-87daf5c5fd65",
+        "id": "01a2bd47-3c3c-75bf-8c0b-0dd6741a5eb6",
         "name": "RunnableLambda",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-ab9f-7349-8532-bc836316e8bc"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-3c37-71e3-92d4-2da9416ebe98"
         ],
-        "start": "2026-12-27T15:05:05.705004Z",
-        "end": "2026-12-27T15:05:05.706Z",
+        "start": "2026-12-28T15:31:32.028005Z",
+        "end": "2026-12-28T15:31:32.029Z",
         "status": "success",
-        "latency_seconds": 0.0009961128234863281
+        "latency_seconds": 0.0009951591491699219
       },
       {
-        "id": "01a2b808-abac-74ba-a28d-bca3fc0486e8",
+        "id": "01a2bd47-3c3f-7799-8330-f8f9e9bfa1b0",
         "name": "detail",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f"
         ],
-        "start": "2026-12-27T15:05:05.708005Z",
-        "end": "2026-12-27T15:05:06.907Z",
+        "start": "2026-12-28T15:31:32.031006Z",
+        "end": "2026-12-28T15:31:33.017Z",
         "status": "success",
-        "latency_seconds": 1.1989951133728027
+        "latency_seconds": 0.9859938621520996
       },
       {
-        "id": "01a2b808-abb1-77eb-a057-e76db2d2579d",
+        "id": "01a2bd47-3c43-755e-9258-e3c999ffb5de",
         "name": "RunnableSequence",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-abac-74ba-a28d-bca3fc0486e8"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-3c3f-7799-8330-f8f9e9bfa1b0"
         ],
-        "start": "2026-12-27T15:05:05.713006Z",
-        "end": "2026-12-27T15:05:06.906Z",
+        "start": "2026-12-28T15:31:32.035007Z",
+        "end": "2026-12-28T15:31:33.017Z",
         "status": "success",
-        "latency_seconds": 1.1929938793182373
+        "latency_seconds": 0.9819929599761963
       },
       {
-        "id": "01a2b808-abb1-77eb-a057-e85610c7150d",
+        "id": "01a2bd47-3c43-755e-9258-e6f821cf4444",
         "name": "ChatPromptTemplate",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
-          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-3c3f-7799-8330-f8f9e9bfa1b0",
+          "01a2bd47-3c43-755e-9258-e3c999ffb5de"
         ],
-        "start": "2026-12-27T15:05:05.713007Z",
-        "end": "2026-12-27T15:05:05.716Z",
+        "start": "2026-12-28T15:31:32.035008Z",
+        "end": "2026-12-28T15:31:32.037Z",
         "status": "success",
-        "latency_seconds": 0.0029931068420410156
+        "latency_seconds": 0.0019919872283935547
       },
       {
-        "id": "01a2b808-abb5-765e-a9de-c69376f10c32",
+        "id": "01a2bd47-3c46-7555-84cf-cd01ebf9d544",
         "name": "MiniLM symptom classification and span extraction",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
-          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-3c3f-7799-8330-f8f9e9bfa1b0",
+          "01a2bd47-3c43-755e-9258-e3c999ffb5de"
         ],
-        "start": "2026-12-27T15:05:05.717008Z",
-        "end": "2026-12-27T15:05:06.902Z",
+        "start": "2026-12-28T15:31:32.038009Z",
+        "end": "2026-12-28T15:31:33.014Z",
         "status": "success",
-        "latency_seconds": 1.1849918365478516
+        "latency_seconds": 0.9759910106658936
       },
       {
-        "id": "01a2b808-b057-72fd-9c7e-1968952b4114",
+        "id": "01a2bd47-4017-70bd-9e95-595e585fbc15",
         "name": "StructuredOutputParser",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-abac-74ba-a28d-bca3fc0486e8",
-          "01a2b808-abb1-77eb-a057-e76db2d2579d"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-3c3f-7799-8330-f8f9e9bfa1b0",
+          "01a2bd47-3c43-755e-9258-e3c999ffb5de"
         ],
-        "start": "2026-12-27T15:05:06.903009Z",
-        "end": "2026-12-27T15:05:06.905Z",
+        "start": "2026-12-28T15:31:33.01501Z",
+        "end": "2026-12-28T15:31:33.016Z",
         "status": "success",
-        "latency_seconds": 0.0019910335540771484
+        "latency_seconds": 0.0009899139404296875
       },
       {
-        "id": "01a2b808-b05d-753c-9185-4f436ae5cfa4",
+        "id": "01a2bd47-401a-728a-b501-92f402d1e8d4",
         "name": "decision",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f"
         ],
-        "start": "2026-12-27T15:05:06.91001Z",
-        "end": "2026-12-27T15:05:06.924Z",
+        "start": "2026-12-28T15:31:33.018011Z",
+        "end": "2026-12-28T15:31:33.043Z",
         "status": "success",
-        "latency_seconds": 0.013989925384521484
+        "latency_seconds": 0.024988889694213867
       },
       {
-        "id": "01a2b808-b06a-724a-9caf-14873732c533",
+        "id": "01a2bd47-4031-75a6-ad0e-f4d3c2ba5a8e",
         "name": "RunnableLambda",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da",
-          "01a2b808-b05d-753c-9185-4f436ae5cfa4"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f",
+          "01a2bd47-401a-728a-b501-92f402d1e8d4"
         ],
-        "start": "2026-12-27T15:05:06.922011Z",
-        "end": "2026-12-27T15:05:06.923Z",
+        "start": "2026-12-28T15:31:33.041012Z",
+        "end": "2026-12-28T15:31:33.042Z",
         "status": "success",
-        "latency_seconds": 0.0009891986846923828
+        "latency_seconds": 0.000988006591796875
       },
       {
-        "id": "01a2b808-b06d-73a8-9ea8-8e63d430b6fd",
+        "id": "01a2bd47-4034-72ec-9eee-a91d83c25b6f",
         "name": "deliver",
         "parents": [
-          "c06bc37d-dfcd-4311-9216-e96e6d5935da"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-3c2c-72ca-a941-99ce888a9b4f"
         ],
-        "start": "2026-12-27T15:05:06.925012Z",
-        "end": "2026-12-27T15:05:06.941Z",
+        "start": "2026-12-28T15:31:33.044013Z",
+        "end": "2026-12-28T15:31:33.059Z",
         "status": "success",
-        "latency_seconds": 0.015987873077392578
-      }
-    ],
-    "input_preview": "{\"id\":\"c0ea247f-bc5f-4610-a2a7-2390e3730c4f\",\"key\":\"1\",\"reply\":\"एसी ठंडा नहीं कर रहा है, बाजार के पास, सुबह 9 बजे\",\"visitId\":1}",
-    "output_preview": "{\"details\":{\"landmark\":\"बाजार\",\"language\":\"hi\",\"preferredSlot\":\"9–11 AM\",\"problem\":\"एसी ठंडा नहीं कर रहा है\"},\"input\":{\"id\":\"c0ea247f-bc5f-4610-a2a..."
-  },
-  {
-    "url": "https://aws.smith.langchain.com/public/2733f66d-f5ff-460f-a86f-4b7bcd947a60/r",
-    "rootId": "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
-    "steps": [
-      {
-        "id": "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
-        "name": "Failed delivery • injected Mongo outage",
-        "parents": [],
-        "start": "2026-12-27T15:05:14.241001Z",
-        "end": "2026-12-27T15:05:14.268Z",
-        "status": "error",
-        "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
-        "latency_seconds": 0.02699899673461914
+        "latency_seconds": 0.014986991882324219
       },
       {
-        "id": "01a2b808-cd04-76f9-9c28-590014f583f9",
+        "id": "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+        "name": "Turn 2",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b"
+        ],
+        "start": "2026-12-28T15:31:33.062014Z",
+        "end": "2026-12-28T15:31:33.092Z",
+        "status": "success",
+        "latency_seconds": 0.029985904693603516
+      },
+      {
+        "id": "01a2bd47-4047-741a-9f81-f00ebac14e7d",
         "name": "__start__",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf"
         ],
-        "start": "2026-12-27T15:05:14.244002Z",
-        "end": "2026-12-27T15:05:14.246Z",
+        "start": "2026-12-28T15:31:33.063015Z",
+        "end": "2026-12-28T15:31:33.064Z",
         "status": "success",
-        "latency_seconds": 0.0019979476928710938
+        "latency_seconds": 0.0009849071502685547
       },
       {
-        "id": "01a2b808-cd08-77ac-ab20-3698e47b8a26",
+        "id": "01a2bd47-4049-77be-b1f6-c8b6297c4f8e",
         "name": "calling",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf"
         ],
-        "start": "2026-12-27T15:05:14.248003Z",
-        "end": "2026-12-27T15:05:14.252Z",
+        "start": "2026-12-28T15:31:33.065016Z",
+        "end": "2026-12-28T15:31:33.068Z",
         "status": "success",
-        "latency_seconds": 0.003997087478637695
+        "latency_seconds": 0.0029840469360351562
       },
       {
-        "id": "01a2b808-cd0b-75ef-a887-b5a8e3e4afb8",
+        "id": "01a2bd47-404c-77dc-a9e4-6c4eadb6bee6",
         "name": "RunnableLambda",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
-          "01a2b808-cd08-77ac-ab20-3698e47b8a26"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-4049-77be-b1f6-c8b6297c4f8e"
         ],
-        "start": "2026-12-27T15:05:14.251004Z",
-        "end": "2026-12-27T15:05:14.252Z",
+        "start": "2026-12-28T15:31:33.068017Z",
+        "end": "2026-12-28T15:31:33.068Z",
         "status": "success",
-        "latency_seconds": 0.0009961128234863281
+        "latency_seconds": -0.000016927719116210938
       },
       {
-        "id": "01a2b808-cd0e-734c-a0aa-d99865a02f64",
+        "id": "01a2bd47-404d-712a-9be3-3ece85561ce0",
+        "name": "detail",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf"
+        ],
+        "start": "2026-12-28T15:31:33.069018Z",
+        "end": "2026-12-28T15:31:33.079Z",
+        "status": "success",
+        "latency_seconds": 0.009982109069824219
+      },
+      {
+        "id": "01a2bd47-404d-712a-9be3-403beb70fdfe",
+        "name": "RunnableSequence",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-404d-712a-9be3-3ece85561ce0"
+        ],
+        "start": "2026-12-28T15:31:33.069019Z",
+        "end": "2026-12-28T15:31:33.078Z",
+        "status": "success",
+        "latency_seconds": 0.008980989456176758
+      },
+      {
+        "id": "01a2bd47-404e-774d-a951-cad12051d3bd",
+        "name": "ChatPromptTemplate",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-404d-712a-9be3-3ece85561ce0",
+          "01a2bd47-404d-712a-9be3-403beb70fdfe"
+        ],
+        "start": "2026-12-28T15:31:33.07002Z",
+        "end": "2026-12-28T15:31:33.071Z",
+        "status": "success",
+        "latency_seconds": 0.0009801387786865234
+      },
+      {
+        "id": "01a2bd47-4050-749d-9e90-a0332d58e868",
+        "name": "MiniLM symptom classification and span extraction",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-404d-712a-9be3-3ece85561ce0",
+          "01a2bd47-404d-712a-9be3-403beb70fdfe"
+        ],
+        "start": "2026-12-28T15:31:33.072021Z",
+        "end": "2026-12-28T15:31:33.077Z",
+        "status": "success",
+        "latency_seconds": 0.00497889518737793
+      },
+      {
+        "id": "01a2bd47-4056-71cd-a2ee-299b8b94369c",
+        "name": "StructuredOutputParser",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-404d-712a-9be3-3ece85561ce0",
+          "01a2bd47-404d-712a-9be3-403beb70fdfe"
+        ],
+        "start": "2026-12-28T15:31:33.078022Z",
+        "end": "2026-12-28T15:31:33.078Z",
+        "status": "success",
+        "latency_seconds": -0.00002193450927734375
+      },
+      {
+        "id": "01a2bd47-4058-708a-8d53-d40901dc6909",
         "name": "decision",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf"
         ],
-        "start": "2026-12-27T15:05:14.254005Z",
-        "end": "2026-12-27T15:05:14.263Z",
+        "start": "2026-12-28T15:31:33.080023Z",
+        "end": "2026-12-28T15:31:33.086Z",
         "status": "success",
-        "latency_seconds": 0.00899505615234375
+        "latency_seconds": 0.00597691535949707
       },
       {
-        "id": "01a2b808-cd16-746c-808c-9e2580b17940",
+        "id": "01a2bd47-405d-772d-b16d-a9a0ab28308e",
         "name": "RunnableLambda",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41",
-          "01a2b808-cd0e-734c-a0aa-d99865a02f64"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf",
+          "01a2bd47-4058-708a-8d53-d40901dc6909"
         ],
-        "start": "2026-12-27T15:05:14.262006Z",
-        "end": "2026-12-27T15:05:14.263Z",
+        "start": "2026-12-28T15:31:33.085024Z",
+        "end": "2026-12-28T15:31:33.086Z",
         "status": "success",
-        "latency_seconds": 0.000993967056274414
+        "latency_seconds": 0.0009758472442626953
       },
       {
-        "id": "01a2b808-cd19-70cc-a773-3e3a6cff100d",
+        "id": "01a2bd47-405f-72b9-a0f7-1944a1d92cca",
         "name": "deliver",
         "parents": [
-          "08debea3-2ab7-47c3-8b6d-650a1a3f7e41"
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4046-771b-94e9-9aaf5d2125cf"
         ],
-        "start": "2026-12-27T15:05:14.265007Z",
-        "end": "2026-12-27T15:05:14.267Z",
+        "start": "2026-12-28T15:31:33.087025Z",
+        "end": "2026-12-28T15:31:33.092Z",
+        "status": "success",
+        "latency_seconds": 0.004975080490112305
+      },
+      {
+        "id": "01a2bd47-4065-70a3-b265-ea1273cf8250",
+        "name": "Turn 3",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b"
+        ],
+        "start": "2026-12-28T15:31:33.093026Z",
+        "end": "2026-12-28T15:31:33.119Z",
+        "status": "success",
+        "latency_seconds": 0.025974035263061523
+      },
+      {
+        "id": "01a2bd47-4066-77fe-97a0-5b503e6b954e",
+        "name": "__start__",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250"
+        ],
+        "start": "2026-12-28T15:31:33.094027Z",
+        "end": "2026-12-28T15:31:33.095Z",
+        "status": "success",
+        "latency_seconds": 0.0009729862213134766
+      },
+      {
+        "id": "01a2bd47-4067-742a-85d9-c3ca302620e9",
+        "name": "calling",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250"
+        ],
+        "start": "2026-12-28T15:31:33.095028Z",
+        "end": "2026-12-28T15:31:33.099Z",
+        "status": "success",
+        "latency_seconds": 0.003972053527832031
+      },
+      {
+        "id": "01a2bd47-406b-777b-9489-d89c399f0bdb",
+        "name": "RunnableLambda",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-4067-742a-85d9-c3ca302620e9"
+        ],
+        "start": "2026-12-28T15:31:33.099029Z",
+        "end": "2026-12-28T15:31:33.099Z",
+        "status": "success",
+        "latency_seconds": -0.000029087066650390625
+      },
+      {
+        "id": "01a2bd47-406c-739c-8587-45822246b355",
+        "name": "RunnableSequence",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-406c-739c-8587-4313fe94f4dc"
+        ],
+        "start": "2026-12-28T15:31:33.100031Z",
+        "end": "2026-12-28T15:31:33.106Z",
+        "status": "success",
+        "latency_seconds": 0.005969047546386719
+      },
+      {
+        "id": "01a2bd47-406c-739c-8587-4899fa687075",
+        "name": "ChatPromptTemplate",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-406c-739c-8587-4313fe94f4dc",
+          "01a2bd47-406c-739c-8587-45822246b355"
+        ],
+        "start": "2026-12-28T15:31:33.100032Z",
+        "end": "2026-12-28T15:31:33.101Z",
+        "status": "success",
+        "latency_seconds": 0.0009679794311523438
+      },
+      {
+        "id": "01a2bd47-406c-739c-8587-4313fe94f4dc",
+        "name": "detail",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250"
+        ],
+        "start": "2026-12-28T15:31:33.10003Z",
+        "end": "2026-12-28T15:31:33.107Z",
+        "status": "success",
+        "latency_seconds": 0.00697016716003418
+      },
+      {
+        "id": "01a2bd47-406d-73cb-a8b4-b96676dda1a9",
+        "name": "MiniLM symptom classification and span extraction",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-406c-739c-8587-4313fe94f4dc",
+          "01a2bd47-406c-739c-8587-45822246b355"
+        ],
+        "start": "2026-12-28T15:31:33.101033Z",
+        "end": "2026-12-28T15:31:33.105Z",
+        "status": "success",
+        "latency_seconds": 0.0039670467376708984
+      },
+      {
+        "id": "01a2bd47-4072-716f-8990-3dc0eab0ae39",
+        "name": "StructuredOutputParser",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-406c-739c-8587-4313fe94f4dc",
+          "01a2bd47-406c-739c-8587-45822246b355"
+        ],
+        "start": "2026-12-28T15:31:33.106034Z",
+        "end": "2026-12-28T15:31:33.106Z",
+        "status": "success",
+        "latency_seconds": -0.00003409385681152344
+      },
+      {
+        "id": "01a2bd47-4073-7503-914a-96de0f46f1f9",
+        "name": "decision",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250"
+        ],
+        "start": "2026-12-28T15:31:33.107035Z",
+        "end": "2026-12-28T15:31:33.112Z",
+        "status": "success",
+        "latency_seconds": 0.004965066909790039
+      },
+      {
+        "id": "01a2bd47-4077-72ce-9cc5-5d780a8cf27c",
+        "name": "RunnableLambda",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250",
+          "01a2bd47-4073-7503-914a-96de0f46f1f9"
+        ],
+        "start": "2026-12-28T15:31:33.111036Z",
+        "end": "2026-12-28T15:31:33.111Z",
+        "status": "success",
+        "latency_seconds": -0.00003600120544433594
+      },
+      {
+        "id": "01a2bd47-4078-7288-b9a8-1c72b99fbbf2",
+        "name": "deliver",
+        "parents": [
+          "d1b9ce12-71fd-4777-bad9-66596fe3435b",
+          "01a2bd47-4065-70a3-b265-ea1273cf8250"
+        ],
+        "start": "2026-12-28T15:31:33.112037Z",
+        "end": "2026-12-28T15:31:33.118Z",
+        "status": "success",
+        "latency_seconds": 0.00596308708190918
+      }
+    ]
+  },
+  {
+    "url": "https://aws.smith.langchain.com/public/d6b684bd-a112-4c31-8860-f75d2c858cb4/r",
+    "rootId": "1aae2555-efc2-4294-a90c-1065acd67fe7",
+    "steps": [
+      {
+        "id": "1aae2555-efc2-4294-a90c-1065acd67fe7",
+        "name": "FAQ and cancellation during a MongoDB outage",
+        "parents": [],
+        "start": "2026-12-28T15:31:39.094001Z",
+        "end": "2026-12-28T15:31:39.14Z",
         "status": "error",
         "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
-        "latency_seconds": 0.001992940902709961
+        "latency_seconds": 0.04599905014038086
+      },
+      {
+        "id": "01a2bd47-57d7-726d-9c20-6b9e13b11c36",
+        "name": "Turn 1",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7"
+        ],
+        "start": "2026-12-28T15:31:39.095002Z",
+        "end": "2026-12-28T15:31:39.123Z",
+        "status": "success",
+        "latency_seconds": 0.027997970581054688
+      },
+      {
+        "id": "01a2bd47-57d8-730c-801a-98379824c734",
+        "name": "__start__",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36"
+        ],
+        "start": "2026-12-28T15:31:39.096003Z",
+        "end": "2026-12-28T15:31:39.098Z",
+        "status": "success",
+        "latency_seconds": 0.0019969940185546875
+      },
+      {
+        "id": "01a2bd47-57da-726d-b317-ecc6a780adc1",
+        "name": "calling",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36"
+        ],
+        "start": "2026-12-28T15:31:39.098004Z",
+        "end": "2026-12-28T15:31:39.1Z",
+        "status": "success",
+        "latency_seconds": 0.0019958019256591797
+      },
+      {
+        "id": "01a2bd47-57dc-750b-88d9-4dd8283905ae",
+        "name": "RunnableLambda",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36",
+          "01a2bd47-57da-726d-b317-ecc6a780adc1"
+        ],
+        "start": "2026-12-28T15:31:39.100005Z",
+        "end": "2026-12-28T15:31:39.1Z",
+        "status": "success",
+        "latency_seconds": -0.0000050067901611328125
+      },
+      {
+        "id": "01a2bd47-57dd-72e8-b625-6d23fcd7ca77",
+        "name": "detail",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36"
+        ],
+        "start": "2026-12-28T15:31:39.101006Z",
+        "end": "2026-12-28T15:31:39.11Z",
+        "status": "success",
+        "latency_seconds": 0.008993864059448242
+      },
+      {
+        "id": "01a2bd47-57de-75bc-81e1-59a4bb362f95",
+        "name": "Retrieve grounded FAQ",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36",
+          "01a2bd47-57dd-72e8-b625-6d23fcd7ca77"
+        ],
+        "start": "2026-12-28T15:31:39.102007Z",
+        "end": "2026-12-28T15:31:39.109Z",
+        "status": "success",
+        "latency_seconds": 0.00699305534362793
+      },
+      {
+        "id": "01a2bd47-57e6-77ec-80cf-1925332987a1",
+        "name": "decision",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36"
+        ],
+        "start": "2026-12-28T15:31:39.110008Z",
+        "end": "2026-12-28T15:31:39.113Z",
+        "status": "success",
+        "latency_seconds": 0.002991914749145508
+      },
+      {
+        "id": "01a2bd47-57e9-7139-97e1-d68208049553",
+        "name": "RunnableLambda",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36",
+          "01a2bd47-57e6-77ec-80cf-1925332987a1"
+        ],
+        "start": "2026-12-28T15:31:39.113009Z",
+        "end": "2026-12-28T15:31:39.113Z",
+        "status": "success",
+        "latency_seconds": -0.000009059906005859375
+      },
+      {
+        "id": "01a2bd47-57ea-76fa-aeca-1b49341e9294",
+        "name": "deliver",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57d7-726d-9c20-6b9e13b11c36"
+        ],
+        "start": "2026-12-28T15:31:39.11401Z",
+        "end": "2026-12-28T15:31:39.122Z",
+        "status": "success",
+        "latency_seconds": 0.007989883422851562
+      },
+      {
+        "id": "01a2bd47-57f4-72eb-b99d-58e3754a3942",
+        "name": "Turn 2",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7"
+        ],
+        "start": "2026-12-28T15:31:39.124011Z",
+        "end": "2026-12-28T15:31:39.14Z",
+        "status": "error",
+        "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
+        "latency_seconds": 0.015989065170288086
+      },
+      {
+        "id": "01a2bd47-57f5-778e-8a92-931e76c603d0",
+        "name": "__start__",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942"
+        ],
+        "start": "2026-12-28T15:31:39.125012Z",
+        "end": "2026-12-28T15:31:39.126Z",
+        "status": "success",
+        "latency_seconds": 0.000988006591796875
+      },
+      {
+        "id": "01a2bd47-57f7-77cb-970e-41a861c69abc",
+        "name": "calling",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942"
+        ],
+        "start": "2026-12-28T15:31:39.127013Z",
+        "end": "2026-12-28T15:31:39.131Z",
+        "status": "success",
+        "latency_seconds": 0.00398707389831543
+      },
+      {
+        "id": "01a2bd47-57fa-70ce-914f-69a9677b9ab6",
+        "name": "RunnableLambda",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942",
+          "01a2bd47-57f7-77cb-970e-41a861c69abc"
+        ],
+        "start": "2026-12-28T15:31:39.130014Z",
+        "end": "2026-12-28T15:31:39.131Z",
+        "status": "success",
+        "latency_seconds": 0.0009860992431640625
+      },
+      {
+        "id": "01a2bd47-57fc-77a8-8db0-abce9fd11f4a",
+        "name": "detail",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942"
+        ],
+        "start": "2026-12-28T15:31:39.132015Z",
+        "end": "2026-12-28T15:31:39.133Z",
+        "status": "success",
+        "latency_seconds": 0.0009849071502685547
+      },
+      {
+        "id": "01a2bd47-57fd-749c-88ee-a959f2836dc3",
+        "name": "decision",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942"
+        ],
+        "start": "2026-12-28T15:31:39.133016Z",
+        "end": "2026-12-28T15:31:39.139Z",
+        "status": "success",
+        "latency_seconds": 0.005983829498291016
+      },
+      {
+        "id": "01a2bd47-5802-7730-9807-5d678448c02f",
+        "name": "RunnableLambda",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942",
+          "01a2bd47-57fd-749c-88ee-a959f2836dc3"
+        ],
+        "start": "2026-12-28T15:31:39.138017Z",
+        "end": "2026-12-28T15:31:39.138Z",
+        "status": "success",
+        "latency_seconds": -0.000016927719116210938
+      },
+      {
+        "id": "01a2bd47-5803-73af-9673-ceddf99429d7",
+        "name": "deliver",
+        "parents": [
+          "1aae2555-efc2-4294-a90c-1065acd67fe7",
+          "01a2bd47-57f4-72eb-b99d-58e3754a3942"
+        ],
+        "start": "2026-12-28T15:31:39.139018Z",
+        "end": "2026-12-28T15:31:39.14Z",
+        "status": "error",
+        "error": "Simulated MongoDB delivery outage\n\nError: Simulated MongoDB delivery outage\n    at deliver (injected outage)",
+        "latency_seconds": 0.000982046127319336
       }
-    ],
-    "input_preview": "{\"id\":\"a78955cf-3fb5-4721-9776-55ab441989f6\",\"key\":\"2\",\"visitId\":2}",
-    "output_preview": ""
+    ]
   }
 ]

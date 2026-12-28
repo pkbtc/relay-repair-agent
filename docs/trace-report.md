@@ -1,55 +1,36 @@
 # LangSmith run report
 
-These two mock calls ran on 27 December 2026. The tables use the steps and timestamps returned by the LangSmith public API without a login. Times are rounded to the nearest millisecond. Parent timings include their children.
+These mock conversations ran on 28 December 2026. The times below come from the public traces, rounded to the nearest millisecond. Each turn includes its own graph steps. The script supplies replies immediately, so the times exclude the wait for a real caller.
 
-[Download the public event data](langsmith-events.json) · [Run the scenarios](../scripts/trace.js)
+[All recorded steps](langsmith-events.json) · [Scenario script](../scripts/trace.js) · [Local transcripts and recovery](local-runs.json)
 
-## 1. Confirmed visit in Hindi
+## 1. Successful confirmation in Hindi
 
-[Open in LangSmith](https://aws.smith.langchain.com/public/2193a3e5-f40e-42b8-bd63-3d21c981cf7c/r) · 1299 ms · Run `c06bc37d-dfcd-4311-9216-e96e6d5935da`
+[Open the public trace](https://aws.smith.langchain.com/public/5021c859-4ec3-491b-badc-51569323b9df/r) · 1143 ms overall
 
-The customer pressed 1 and replied “एसी ठंडा नहीं कर रहा है, बाजार के पास, सुबह 9 बजे”. The agent extracted the following fields and confirmed the original morning visit.
+Aarav presses 1 once. Each follow-up points to the previous turn, so the three replies share one conversation ID.
 
-```json
-{
-  "language": "hi",
-  "problem": "एसी ठंडा नहीं कर रहा है",
-  "landmark": "बाजार",
-  "preferredSlot": "9–11 AM"
-}
-```
+| Turn | Customer reply | Result | Status | Time |
+| --- | --- | --- | --- | ---: |
+| 1 | एसी ठंडा नहीं कर रहा है | Relay saves the cooling problem and asks for a landmark and time. | success | 1049 ms |
+| 2 | बाजार के पास | Relay adds the market as the landmark and asks only for the time. | success | 30 ms |
+| 3 | सुबह 9 बजे | Relay confirms the original 9–11 AM window using all three replies. | success | 26 ms |
 
-| Step | Parent | Status | Duration |
-| --- | --- | --- | ---: |
-| `Confirmed • Hindi details` | — | success | 1299 ms |
-| `__start__` | `Confirmed • Hindi details` | success | 2 ms |
-| `calling` | `Confirmed • Hindi details` | success | 11 ms |
-| `RunnableLambda` | `calling` | success | 1 ms |
-| `detail` | `Confirmed • Hindi details` | success | 1199 ms |
-| `RunnableSequence` | `detail` | success | 1193 ms |
-| `ChatPromptTemplate` | `RunnableSequence` | success | 3 ms |
-| `MiniLM symptom classification and span extraction` | `RunnableSequence` | success | 1185 ms |
-| `StructuredOutputParser` | `RunnableSequence` | success | 2 ms |
-| `decision` | `Confirmed • Hindi details` | success | 14 ms |
-| `RunnableLambda` | `decision` | success | 1 ms |
-| `deliver` | `Confirmed • Hindi details` | success | 16 ms |
+## 2. Failed delivery after a cancellation
 
-## 2. Failed delivery after cancellation
+[Open the public trace](https://aws.smith.langchain.com/public/d6b684bd-a112-4c31-8860-f75d2c858cb4/r) · 46 ms overall
 
-[Open in LangSmith](https://aws.smith.langchain.com/public/2733f66d-f5ff-460f-a86f-4b7bcd947a60/r) · 27 ms · Run `08debea3-2ab7-47c3-8b6d-650a1a3f7e41`
+Diya presses 1 to confirm. Her second reply changes the decision.
 
-The customer pressed 2 to cancel. The decision step committed the schedule change in PostgreSQL. The test then deliberately interrupted delivery to MongoDB. LangSmith recorded the following error.
+| Turn | Customer reply | Result | Status | Time |
+| --- | --- | --- | --- | ---: |
+| 1 | Visit ka charge kitna hai? | Relay retrieves the ₹299 inspection fee from the FAQ and asks for the missing visit details. | success | 28 ms |
+| 2 | Actually, I will not be home | Relay cancels the visit. The simulated outage interrupts delivery to MongoDB. | error | 16 ms |
+
+The second turn committed the cancellation in PostgreSQL and reserved the freed slot for Ali, pending confirmation. The script then interrupted the final `deliver` step. LangSmith recorded the error below.
 
 > Simulated MongoDB delivery outage
 
-The [recovery test](../tests/flow.test.js) checks that the pending document can be delivered again without duplicating the cancellation. Recovery runs outside the failed trace.
+### Recovery after the trace
 
-| Step | Parent | Status | Duration |
-| --- | --- | --- | ---: |
-| `Failed delivery • injected Mongo outage` | — | error | 27 ms |
-| `__start__` | `Failed delivery • injected Mongo outage` | success | 2 ms |
-| `calling` | `Failed delivery • injected Mongo outage` | success | 4 ms |
-| `RunnableLambda` | `calling` | success | 1 ms |
-| `decision` | `Failed delivery • injected Mongo outage` | success | 9 ms |
-| `RunnableLambda` | `decision` | success | 1 ms |
-| `deliver` | `Failed delivery • injected Mongo outage` | error | 2 ms |
+The script replayed the pending outbox entry using the same response ID. The [local run](local-runs.json) shows one pending document before replay and zero afterward. It also includes the recovered cancellation and Ali’s promotion. The [recovery test](../tests/flow.test.js) checks that a retry does not apply the cancellation twice.

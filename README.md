@@ -6,6 +6,12 @@ Ten households have a booking tomorrow. Three technicians have four windows each
 
 [Three-minute demo](https://github.com/pkbtc/relay-repair-agent/raw/refs/heads/main/docs/Relay-demo.mp4) · [Agent flow](#agent-flow) · [Integration design](output/pdf/Integration-design.pdf) · [Eight case results](docs/results.md) · [Training examples](data/training.jsonl) · [LangSmith traces and recorded steps](docs/trace-report.md)
 
+## Architecture at a glance
+
+1. **Capture the reply.** The [browser](public/microphone.js) accepts typed replies or records speech. Whisper transcribes audio locally so the customer can correct the text before submitting.
+2. **Understand the call.** [LangGraph](src/graph.js) routes each turn through the calling, detail and decision agents as needed. [LangChain and MiniLM](src/language.js) extract the problem, landmark and time, or look up an approved FAQ answer. Each follow-up carries the previous turn’s ID.
+3. **Update the schedule.** [PostgreSQL](db/schema.sql) saves the decision and any slot changes in one transaction. Relay copies the transcript and decision to [MongoDB](src/storage.js). If delivery fails, it can retry without changing the booking again. A coordinator reviews unclear or unsafe cases.
+
 ![Dispatch board with the ten initial visits, two openings and four waiting customers](docs/dispatch.png)
 
 ## Run locally
@@ -105,14 +111,16 @@ The SQL transaction saves a pending document in an outbox. [Delivery](src/storag
 
 ## LangSmith
 
-The two published traces capture the original single-turn scenarios. Open the [successful Hindi confirmation](https://aws.smith.langchain.com/public/2193a3e5-f40e-42b8-bd63-3d21c981cf7c/r) or the [failed MongoDB delivery](https://aws.smith.langchain.com/public/2733f66d-f5ff-460f-a86f-4b7bcd947a60/r). If the hosted viewer is unavailable, the [trace report](docs/trace-report.md) includes the recorded steps, timings and error from both public runs.
+Each public trace groups a complete mock conversation under one run. Expand a turn to see its graph steps.
+
+- [Successful Hindi confirmation](https://aws.smith.langchain.com/public/5021c859-4ec3-491b-badc-51569323b9df/r) — Aarav gives the AC problem, landmark and time in three separate replies. Relay remembers each answer and confirms the 9–11 AM visit.
+- [Failed MongoDB delivery](https://aws.smith.langchain.com/public/d6b684bd-a112-4c31-8860-f75d2c858cb4/r) — Diya asks about the inspection fee, then says she will be away. PostgreSQL saves the cancellation and offers the slot to Ali. A simulated outage interrupts the final MongoDB write. Replaying the outbox after the trace restores the document without repeating the cancellation.
+
+The [trace report](docs/trace-report.md) shows the recorded timings and failure. The [local replay](docs/local-runs.json) includes both transcripts and the recovery counts.
 
 The ordinary demo runs locally. To publish just two synthetic traces, follow the [LangSmith key guide](https://docs.langchain.com/langsmith/create-account-api-key), put a token with permission to read and share runs in `.env` as `LANGSMITH_API_KEY=...`, then run `npm run trace`. The [script](scripts/trace.js) checks the recorded status before creating public links and writes them to `docs/traces.md`. Use the matching regional endpoint if needed. Do not commit the token. The [Developer plan](https://www.langchain.com/pricing) includes a free trace allowance.
 
-- **Successful run** — a Hindi reply produces a confirmed 9–11 AM visit.
-- **Failed run** — an intentionally injected MongoDB delivery error occurs after the SQL transaction commits. Replaying the outbox restores the document without a second cancellation.
-
-[Local run outputs](docs/local-runs.json) are available without an account. They show the result and recovery counts only.
+To check the same conversations offline after setup, run `npm run trace -- --local`. This refreshes `docs/local-runs.json` without sharing any runs.
 
 ## API and scope
 

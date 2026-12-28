@@ -1,12 +1,12 @@
 [
   {
-    "runName": "Confirmed • Hindi details",
+    "runName": "Hindi confirmation in three turns",
     "outcome": {
-      "_id": "4cf30225-6283-4e40-8c87-5d867a8d921f",
+      "_id": "729564de-06ed-4377-a8ce-43cfd2c4ef6b",
       "day": "2026-12-29",
       "faq": null,
       "key": "1",
-      "turn": 1,
+      "turn": 3,
       "route": [
         "calling",
         "detail",
@@ -27,8 +27,8 @@
         "message": "विज़िट की पुष्टि हो गई है, 9–11 AM.",
         "priority": "normal"
       },
-      "createdAt": "2026-12-28T05:10:56.751Z",
-      "previousId": null,
+      "createdAt": "2026-12-28T15:35:03.268Z",
+      "previousId": "9f5d286e-e176-4150-aef5-d4f2ab285b67",
       "transcript": [
         {
           "role": "agent",
@@ -44,23 +44,95 @@
         },
         {
           "role": "customer",
-          "text": "एसी ठंडा नहीं कर रहा है, बाजार के पास, सुबह 9 बजे"
+          "text": "एसी ठंडा नहीं कर रहा है"
+        },
+        {
+          "role": "agent",
+          "text": "नज़दीकी जगह और समय बताइए।"
+        },
+        {
+          "role": "customer",
+          "text": "बाजार के पास"
+        },
+        {
+          "role": "agent",
+          "text": "समय बताइए।"
+        },
+        {
+          "role": "customer",
+          "text": "सुबह 9 बजे"
         },
         {
           "role": "agent",
           "text": "विज़िट की पुष्टि हो गई है, 9–11 AM."
         }
       ],
-      "conversationId": "4cf30225-6283-4e40-8c87-5d867a8d921f"
+      "conversationId": "6a6a336a-75d1-43a1-9d09-bb3fbd36bcfc"
     },
     "url": null
   },
   {
-    "runName": "Failed delivery • injected Mongo outage",
+    "runName": "FAQ and cancellation during a MongoDB outage",
     "outcome": {
       "error": "Simulated MongoDB delivery outage",
       "pending": 1,
-      "pendingAfterReplay": 0
+      "pendingAfterReplay": 0,
+      "recovered": {
+        "_id": "97b2ec42-dcc3-401a-9f17-a959f5f2c343",
+        "day": "2026-12-29",
+        "faq": null,
+        "key": "1",
+        "turn": 2,
+        "route": [
+          "calling",
+          "detail",
+          "decision"
+        ],
+        "details": null,
+        "visitId": 2,
+        "customer": "Diya Shah",
+        "decision": {
+          "reason": "Customer is unavailable. Latest reply overrides the key. Ali Malik takes the freed slot from the waitlist.",
+          "status": "cancelled",
+          "handoff": false,
+          "message": "Tomorrow’s visit has been cancelled.",
+          "priority": "normal",
+          "promoted": "Ali Malik"
+        },
+        "createdAt": "2026-12-28T15:35:03.304Z",
+        "previousId": "a18d5b97-c429-40b6-93fa-a144c5ee8ebd",
+        "transcript": [
+          {
+            "role": "agent",
+            "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "role": "customer",
+            "text": "Pressed 1"
+          },
+          {
+            "role": "agent",
+            "text": "Thanks for confirming. What’s the appliance problem, a nearby landmark and your preferred time? You can reply in Hindi or English."
+          },
+          {
+            "role": "customer",
+            "text": "Visit ka charge kitna hai?"
+          },
+          {
+            "role": "agent",
+            "text": "The inspection fee is ₹299. Parts and labour are extra. Please share your appliance problem, nearby landmark, and preferred time."
+          },
+          {
+            "role": "customer",
+            "text": "Actually, I will not be home"
+          },
+          {
+            "role": "agent",
+            "text": "Tomorrow’s visit has been cancelled."
+          }
+        ],
+        "conversationId": "a18d5b97-c429-40b6-93fa-a144c5ee8ebd"
+      }
     },
     "url": null
   }
