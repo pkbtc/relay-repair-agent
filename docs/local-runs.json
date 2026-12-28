@@ -2,10 +2,11 @@
   {
     "runName": "Confirmed • Hindi details",
     "outcome": {
-      "_id": "d27618d5-0f8a-4bd8-b3d8-f3538e04e197",
-      "day": "2026-12-28",
+      "_id": "4cf30225-6283-4e40-8c87-5d867a8d921f",
+      "day": "2026-12-29",
       "faq": null,
       "key": "1",
+      "turn": 1,
       "route": [
         "calling",
         "detail",
@@ -26,7 +27,8 @@
         "message": "विज़िट की पुष्टि हो गई है, 9–11 AM.",
         "priority": "normal"
       },
-      "createdAt": "2026-12-27T14:03:59.927Z",
+      "createdAt": "2026-12-28T05:10:56.751Z",
+      "previousId": null,
       "transcript": [
         {
           "role": "agent",
@@ -48,7 +50,8 @@
           "role": "agent",
           "text": "विज़िट की पुष्टि हो गई है, 9–11 AM."
         }
-      ]
+      ],
+      "conversationId": "4cf30225-6283-4e40-8c87-5d867a8d921f"
     },
     "url": null
   },

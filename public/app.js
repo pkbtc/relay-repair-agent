@@ -1,4 +1,7 @@
+import { setupMicrophone } from './microphone.js'
 const $ = (selector) => document.querySelector(selector)
+let previous, stopMic
+window.addEventListener('pagehide', () => stopMic?.())
 const all = (selector) => [...document.querySelectorAll(selector)]
 const escape = (value) =>
   String(value ?? '')
@@ -61,11 +64,15 @@ function alertUser(message) {
 }
 function selectVisit(id) {
   selected = id
-  key = '1'
+  const v = data.schedule.find((v) => v.id === id)
+  previous =
+    v?.status === 'awaiting_details' ? data.history.find((d) => d._id === v.last_response_id) : null
+  key = previous?.key || '1'
   result = null
   render()
 }
 function render() {
+  stopMic?.()
   $('#date').textContent = new Date(data.day + 'T12:00:00').toLocaleDateString('en-GB', {
     weekday: 'long',
     day: 'numeric',
@@ -93,7 +100,7 @@ function render() {
     techs
       .map(
         (t) =>
-          `<div class="cell tech"><span class="avatar">${initials(t)}</span>${escape(t)}</div>`,
+          `<div class="cell tech"><span class="avatar">${initials(t)}</span>${escape(t)}<small>${visits.filter((v) => v.technician === t).length}/4</small></div>`,
       )
       .join('')
   data.slots.forEach((time, i) => {
@@ -125,6 +132,7 @@ const status = (d) =>
   `<span class="status"><em class="${d.status}"></em>${escape(d.status.replaceAll('_', ' '))}</span>`
 const pretty = (obj) => `<pre>${escape(JSON.stringify(obj, null, 2))}</pre>`
 function renderSim() {
+  stopMic?.()
   const visit = data.schedule.find((v) => v.id === selected)
   const select = `<label for="visit">Customer</label><select id="visit">${!visit ? '<option disabled selected>Choose another visit</option>' : ''}${data.schedule.map((v) => `<option value="${v.id}" ${v.id === selected ? 'selected' : ''}>${escape(v.customer)} · ${v.window}</option>`).join('')}</select>`
   let html = select
@@ -132,6 +140,7 @@ function renderSim() {
     const d = result.decision
     html += `<div class="result">${status(d)}<p><strong>${escape(result.customer)}</strong> · ${escape(result.route.join(' → '))}</p>
     <p>${escape(d.message || 'No response received.')}</p><small>${escape(d.reason)}</small>
+    ${result.turn > 1 ? `<p class="turn">Turn ${result.turn} · details combined</p>` : ''}
     ${result.details ? pretty(result.details) : ''}
     ${result.faq?.source ? `<p>Source · FAQ / ${result.faq.source}</p>` : ''}
     <p><button id="detail" class="link">View saved document ↗</button></p></div>
@@ -144,13 +153,21 @@ function renderSim() {
       (_, i) =>
         `<span style="height:${4 + Math.abs(Math.sin(i * 3.89) * Math.sin(i * 0.21) * 32)}px"></span>`,
     ).join('')
-    html += `<div class="prompt"><div class="wave">${wave}</div><p>${data.greeting}</p></div>
+    html += previous
+      ? `<div class="prompt"><div class="turn">Continue · Turn ${(previous.turn || 1) + 1}</div><p>${escape(previous.decision.message)}</p></div>
+    <div class="memory"><div class="tools"><strong>Remembered details</strong><button id="fresh">Start over</button></div>
+    ${['problem', 'landmark', 'preferredSlot'].map((field, i) => `<p>${['Problem', 'Landmark', 'Time'][i]}<strong>${escape(previous.details?.[field] || 'Waiting')}</strong></p>`).join('')}</div>`
+      : `<div class="prompt"><div class="wave">${wave}</div><p>${data.greeting}</p></div>
     <label>Keypad response</label>
     <div class="keys">${['Confirm', 'Cancel', 'Reschedule'].map((label, i) => `<button data-key="${i + 1}"><strong>${i + 1}</strong>${label}</button>`).join('')}</div>
     <div class="extras"><button data-key="7">Wrong key · 7</button><button data-key="none">No answer</button></div>
-    <div id="fields"><div class="tools"><label for="reply">Customer reply</label><button id="example">Use example ↗</button></div>
-    <textarea id="reply" maxlength="600" placeholder="Describe the issue, landmark and time in English or Hindi…"></textarea></div>
-    <button class="primary" id="run"><i>${icon('play')}</i> Run simulation</button>`
+    `
+    html += `<div id="fields"><div class="tools"><label for="reply">Customer reply</label><button id="example">Use example ↗</button></div>
+    <textarea id="reply" maxlength="600" placeholder="${previous ? 'Add the missing details or correct a field…' : 'Issue, landmark and time in English, Hindi or Hinglish…'}"></textarea>
+    <div class="record"><button id="mic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> Record reply</button>
+    <select id="micLang" aria-label="Speech language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="auto">Auto detect</option></select></div>
+    <small id="micStatus" role="status">Local transcription · review before sending</small></div>
+    <button class="primary" id="run"><i>${icon('play')}</i> ${previous ? 'Send follow-up' : 'Run simulation'}</button>`
   }
   $('#sim').innerHTML = html
   $('#visit').onchange = (e) => selectVisit(+e.target.value)
@@ -158,12 +175,21 @@ function renderSim() {
     $('#detail').onclick = () => documentView(result)
     $('#again').onclick = () => {
       if (result.decision.status === 'awaiting_details') {
+        previous = result
+        key = result.key
         result = null
         renderSim()
       } else
         selectVisit(data.schedule.find((v) => v.status === 'pending')?.id || data.schedule[0]?.id)
     }
   } else if ($('#run')) {
+    stopMic = setupMicrophone()
+    if ($('#fresh'))
+      $('#fresh').onclick = () => {
+        previous = null
+        key = '1'
+        renderSim()
+      }
     function pick(k) {
       key = k
       all('[data-key]').forEach((b) => b.classList.toggle('picked', b.dataset.key === k))
@@ -185,11 +211,18 @@ function renderSim() {
               (_, i) => data.schedule.filter((v) => v.slot === i).length < 3 && i !== visit.slot,
             )
           : visit.window
-      $('#reply').value =
-        visit.appliance + ' ' + problem + ', near City Mall, ' + (time || visit.window)
+      const examples = {
+        problem: visit.appliance + ' ' + problem,
+        landmark: 'near City Mall',
+        preferredSlot: time || visit.window,
+      }
+      $('#reply').value = (previous?.decision.missing || Object.keys(examples))
+        .map((k) => examples[k])
+        .join(', ')
     }
     $('#run').onclick = async () => {
       if (busy) return
+      if (previous && !$('#reply').value.trim()) return alertUser('Enter a reply to continue.')
       busy = true
       $('#run').disabled = true
       try {
@@ -197,10 +230,12 @@ function renderSim() {
           key,
           visitId: selected,
           id: crypto.randomUUID(),
+          previousId: previous?._id,
           reply: $('#fields').hidden ? '' : $('#reply').value,
         })
         data = await request('state')
         selected = doc.visitId
+        previous = null
         result = doc
         render()
       } catch (err) {
@@ -215,14 +250,29 @@ function renderSim() {
 function renderLog() {
   const logs = data[tab]
   $('#logs').innerHTML =
-    `<div class="cardhead"><h2>${logs.length} ${tab === 'history' ? 'call records' : 'escalations'}</h2><small>Newest first</small></div>` +
+    `<div class="cardhead"><h2>${logs.length} ${tab === 'history' ? 'call records' : 'open cases'}</h2><small>${tab === 'history' ? 'Newest first' : 'Urgent first · Select a case'}</small></div>` +
     (logs
       .map(
         (doc) =>
           `<button class="logrow"><div><strong>${escape(doc.customer)}</strong><small>${new Date(doc.createdAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })} · Key ${escape(doc.key)}</small></div>${status(doc.decision)}<span>${escape(doc.decision.reason)}</span>↗</button>`,
       )
       .join('') || '<div class="empty">No calls here yet. Run a simulation in Dispatch.</div>')
-  all('.logrow').forEach((b, i) => (b.onclick = () => documentView(logs[i])))
+  all('.logrow').forEach(
+    (b, i) =>
+      (b.onclick = () => (tab === 'handoffs' ? reviewCase(logs[i]) : documentView(logs[i]))),
+  )
+  if (tab === 'handoffs' && data.resolutions.length) {
+    $('#logs').insertAdjacentHTML(
+      'beforeend',
+      '<div class="cardhead"><h2>Resolved cases</h2></div>' +
+        data.resolutions
+          .map((r) => {
+            const doc = data.history.find((d) => d._id === r.response_id)
+            return `<div class="logrow"><div><strong>${escape(doc?.customer)}</strong><small>${escape(r.action)}</small></div><span>${escape(r.outcome)}</span><span>${escape(r.note)}<br><small>${escape(r.reason)}</small></span></div>`
+          })
+          .join(''),
+    )
+  }
 }
 function modal(title, html) {
   $('#title').textContent = title
@@ -230,9 +280,78 @@ function modal(title, html) {
   $('dialog').showModal()
 }
 function documentView(doc) {
-  modal('MongoDB · ' + doc.customer, pretty(doc))
+  const resolution = data.resolutions.find((r) => r.response_id === doc._id)
+  modal(
+    'MongoDB · ' + doc.customer,
+    (resolution
+      ? '<h3>Coordinator decision · PostgreSQL</h3>' + pretty(resolution) + '<h3>Original call</h3>'
+      : '') + pretty(doc),
+  )
+}
+function reviewCase(doc) {
+  const visit = data.schedule.find((v) => v.id === doc.visitId)
+  const restricted = visit.do_not_call || visit.status === 'urgent'
+  const times = data.slots
+    .map((t, i) => ({ t, i }))
+    .filter(({ i }) => i !== visit.slot && data.schedule.filter((v) => v.slot === i).length < 3)
+  const options = restricted
+    ? []
+    : [
+        ['confirm', 'Confirm original visit'],
+        ...(times.length ? [['move', 'Move visit']] : []),
+        ['cancel', 'Cancel visit'],
+      ]
+  options.push(['hold', 'Keep on hold'])
+  modal(
+    'Review · ' + doc.customer,
+    `<div class="reviewForm">
+    <div class="result">${status(doc.decision)}<p>${escape(doc.decision.reason)}</p>
+    <small>${escape(visit.appliance)} · ${escape(visit.technician)} · ${visit.window}</small></div>
+    <p><strong>Customer</strong> · ${escape(doc.transcript.findLast((m) => m.role === 'customer')?.text)}</p>
+    <details><summary>Conversation</summary>${doc.transcript.map((m) => `<p><b>${escape(m.role)}</b> ${escape(m.text)}</p>`).join('')}</details>
+    <h3>Coordinator decision</h3>
+    ${restricted ? '<p>Document the escalation. The existing hold stays in place.</p>' : '<p>Record an agreed action. Releasing a slot offers it to the next waiting customer.</p>'}
+    <div class="chips">${options.map(([v, t]) => `<button data-action="${v}">${t}</button>`).join('')}</div>
+    <select id="moveTime" aria-label="Approved time" hidden>${times.map(({ t, i }) => `<option value="${i}">${t}</option>`).join('')}</select>
+    <label for="note">Resolution note</label><textarea id="note" maxlength="400" placeholder="What was agreed or who took over?"></textarea>
+    <p id="reviewError" role="alert"></p><button id="saveReview" class="primary" disabled>Resolve case</button></div>`,
+  )
+  let action
+  const check = () => ($('#saveReview').disabled = !action || $('#note').value.trim().length < 3)
+  $('#note').oninput = check
+  all('[data-action]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        action = b.dataset.action
+        all('[data-action]').forEach((btn) => btn.classList.toggle('picked', btn === b))
+        $('#moveTime').hidden = action !== 'move'
+        check()
+      }),
+  )
+  $('#saveReview').onclick = async () => {
+    $('#saveReview').disabled = true
+    try {
+      await request('resolve', {
+        responseId: doc._id,
+        action,
+        note: $('#note').value,
+        slot: action === 'move' ? Number($('#moveTime').value) : undefined,
+      })
+      data = await request('state')
+      $('dialog').close()
+      result = null
+      previous = null
+      selected = data.schedule.find((v) => v.status === 'pending')?.id || data.schedule[0]?.id
+      key = '1'
+      render()
+    } catch (err) {
+      $('#reviewError').textContent = err.message
+      check()
+    }
+  }
 }
 $('#close').onclick = () => $('dialog').close()
+$('dialog').onclose = () => $('#modal').replaceChildren()
 $('#db').onclick = () => {
   const tabs = ['Schedule SQL', 'Table schema', 'MongoDB document', 'Human handoffs']
   modal(
@@ -250,7 +369,7 @@ $('#db').onclick = () => {
           pretty(data.history[0] || 'Run a call to create a document.'),
           `<pre>${escape(data.mongoQuery)}</pre>` +
             pretty(
-              data.handoffs.map((d) => ({
+              data.escalated.map((d) => ({
                 customer: d.customer,
                 reason: d.decision.reason,
                 priority: d.decision.priority,
@@ -264,7 +383,7 @@ $('#db').onclick = () => {
 $('#voice').onclick = () => {
   if (!window.speechSynthesis) return alertUser('Speech playback is unavailable in this browser.')
   speechSynthesis.cancel()
-  const text = result?.decision.message || data.greeting
+  const text = result?.decision.message || previous?.decision.message || data.greeting
   const speech = new SpeechSynthesisUtterance(text)
   speech.lang = /[अ-ह]/.test(text) ? 'hi-IN' : 'en-IN'
   speech.onerror = () => alertUser('This language needs a browser voice.')

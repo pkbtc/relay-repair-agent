@@ -1,5 +1,6 @@
-import { slots, tomorrow } from './storage.js'
-import { language } from './language.js'
+import { slots } from './storage.js'
+import { allocate, booking } from './allocation.js'
+import { language, ambiguousTime } from './language.js'
 
 export const greeting = 'Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.'
 export const followup =
@@ -12,20 +13,31 @@ export const choice = {
 
 export function flags(text) {
   const question =
-    /\?|^(how much|what|can i|when|is there|do you|क्या|कितना)|कितन[ाी]|price|fee|cost/i.test(text)
-  const uncertain = /maybe|might|if i|do not cancel|don['’]?t cancel|शायद|रद्द मत/i.test(text)
+    /\?|^(how much|what|can i|when|is there|do you|क्या|कितना)|कितन[ाी]|price|fee|cost|kitna|kitni|kharcha|kya |shulk/i.test(
+      text,
+    )
+  const uncertain =
+    /maybe|might|if i|shayad|ho sakta|ke baad|के बाद|instead|but (?:i |at )?|cancel mat|cancel nahi|रद्द न करें|do not cancel|don['’]?t cancel|शायद|रद्द मत/i.test(
+      text,
+    )
+  // A customer declining only one time may still want a different visit.
+  const partialAbsence =
+    /not available|not (?:be )?(?:at )?home|ghar (?:par |pe )?nahi|घर पर नहीं/i.test(text) &&
+    /\d|morning|evening|afternoon|subah|shaam|शाम|सुबह|दोपहर/i.test(text)
   return {
-    stop: /do not call|don['’]?t call|stop calling|never call|no more calls|कॉल मत|फोन मत|कॉल न करें|फोन न करें|call mat/i.test(
+    partialAbsence,
+    stop: /do not call|don['’]?t call|stop calling|never call|no more calls|कॉल मत|फोन मत|कॉल न करें|फोन न करें|(?:call|phone) (?:mat|nahi|na karo)|dobara (?:call|phone) mat|कॉल नहीं|फ़ोन मत/i.test(
       text,
     ),
     urgent:
-      /burning|smell of gas|gas leak|electric shock|sparks?|smoke|fire\b|जलने|धुआँ|धुआं|चिंगारी|करंट|jalne/i.test(
+      /burning|smell of gas|gas leak|electric shock|sparks?|smoke|fire\b|जलने|धुआँ|धुआं|चिंगारी|करंट|jalne|jal raha|dhua|dhuan|chingari|जल रहा|जलने की बदबू|गैस लीक/i.test(
         text,
       ),
     away:
       !question &&
       !uncertain &&
-      /not (?:be )?(?:at )?home|won['’]?t be (?:at )?home|not available|cancel (?:my|the|it)|घर पर नहीं|घर पे नहीं|रद्द कर/i.test(
+      !partialAbsence &&
+      /not (?:be )?(?:at )?home|won['’]?t be (?:at )?home|not available|cancel (?:my|the|it)|घर पर नहीं|घर पे नहीं|घर में नहीं|ghar (?:par |pe |mein )?nahi|nahi rahunga|nahi rahungi|cancel kar|रद्द कर/i.test(
         text,
       ),
     question,
@@ -38,9 +50,9 @@ function outcome(status, reason, message, handoff = false, priority = 'normal') 
 const review = (reason, message) => outcome('review', reason, message, true)
 
 // This function only proposes an action. SQL resolves capacity under lock.
-export function decide({ input, details, faq, error }) {
+export function decide({ input, details, faq, error, previous }) {
   const { key, reply } = input
-  const { stop, urgent, away } = flags(reply)
+  const { stop, urgent, away, partialAbsence } = flags(reply)
   const local = (en, hi) => (language(reply) === 'hi' ? hi : en)
   if (urgent)
     return outcome(
@@ -67,6 +79,11 @@ export function decide({ input, details, faq, error }) {
       'Invalid key. Hold the slot and repeat the menu.',
       'That key is invalid. ' + greeting,
     )
+  if (partialAbsence)
+    return review(
+      'Customer unavailable for part of the day. Original slot held.',
+      local('A coordinator will clarify which time works.', 'टीम आपसे समय की पुष्टि करेगी।'),
+    )
   if (key === '2' || away)
     return outcome(
       'cancelled',
@@ -88,26 +105,37 @@ export function decide({ input, details, faq, error }) {
         'मेरे पास यह जानकारी नहीं है। मैं आपका सवाल टीम को भेज रहा हूँ।',
       ),
     )
-  if (!reply || faq?.answer)
-    return outcome(
-      'awaiting_details',
-      faq
-        ? 'Answered from FAQ #' + faq.source + '. Details still needed.'
-        : 'Waiting for the problem, landmark and time.',
-      faq?.answer
-        ? faq.answer + ' ' + local(followup, 'समस्या, नज़दीकी जगह और समय बताइए।')
-        : choice[key],
-    )
-  if (!details?.preferredSlot)
+  if (!faq && ambiguousTime(reply))
     return review(
       'Time is unclear or outside our windows. Original slot held.',
       local('A coordinator will check the time with you.', 'टीम आपसे समय की पुष्टि करेगी।'),
     )
-  if (!details.problem || !details.landmark)
-    return review(
-      'Missing problem or landmark. Original slot held.',
-      local('A coordinator will check the missing details.', 'टीम बाकी जानकारी की जाँच करेगी।'),
+  const missing = ['problem', 'landmark', 'preferredSlot'].filter((k) => !details?.[k])
+  if (missing.length) {
+    if (previous?.turn >= 5 || (!faq && reply && missing.length === 3))
+      return review(
+        'Unable to verify the remaining details. Original slot held.',
+        local('A coordinator will check your details.', 'टीम बाकी जानकारी की जाँच करेगी।'),
+      )
+    const labels = {
+      problem: local('appliance problem', 'समस्या'),
+      landmark: local('nearby landmark', 'नज़दीकी जगह'),
+      preferredSlot: local('preferred time', 'समय'),
+    }
+    const fields = new Intl.ListFormat(language(reply), { type: 'conjunction' }).format(
+      missing.map((k) => labels[k]),
     )
+    const ask = local('Please share your ' + fields + '.', fields + ' बताइए।')
+    const message = faq?.answer ? faq.answer + ' ' + ask : !previous && !reply ? choice[key] : ask
+    return {
+      ...outcome(
+        'awaiting_details',
+        (faq ? 'Answered from FAQ #' + faq.source + '. ' : '') + 'Waiting for ' + fields + '.',
+        message,
+      ),
+      missing,
+    }
+  }
   return outcome(
     'confirmed',
     'Details complete. Customer accepted the booked window.',
@@ -115,29 +143,8 @@ export function decide({ input, details, faq, error }) {
   )
 }
 
-async function fillVacancy(q, current) {
-  const [next] = await q(`SELECT w.customer_id,c.name FROM waiting_list w
-    JOIN customers c ON c.id=w.customer_id WHERE w.day=${tomorrow}
-    AND NOT w.taken AND NOT c.do_not_call ORDER BY position LIMIT 1 FOR UPDATE OF w`)
-  if (!next) return null
-  await q(`UPDATE waiting_list SET taken=true WHERE day=${tomorrow} AND customer_id=$1`, [
-    next.customer_id,
-  ])
-  const [visit] = await q(
-    `INSERT INTO visits(customer_id,day,status,reason)
-    VALUES ($1,${tomorrow},'promoted','First eligible waitlisted customer. Confirmation needed.') RETURNING id`,
-    [next.customer_id],
-  )
-  await q(`INSERT INTO schedule VALUES ($1,${tomorrow},$2,$3)`, [
-    visit.id,
-    current.technician_id,
-    current.slot,
-  ])
-  return next.name
-}
-
 export async function commit(store, state) {
-  const { input, details, faq, route } = state
+  const { input, details, faq, route, previous } = state
   const { visitId, key, reply, id } = input
   return store.db.transaction(async (tx) => {
     const q = async (s, p) => (await tx.query(s, p)).rows
@@ -146,13 +153,12 @@ export async function commit(store, state) {
     await q('LOCK TABLE schedule IN SHARE ROW EXCLUSIVE MODE')
     const [duplicate] = await q('SELECT id FROM call_responses WHERE id=$1', [id])
     if (duplicate) return { duplicate: true }
-    const [current] = await q(
-      `SELECT s.*,c.name,c.do_not_call,v.customer_id,v.status,s.day::text AS date
-      FROM schedule s JOIN visits v ON v.id=s.visit_id JOIN customers c ON c.id=v.customer_id
-      WHERE s.visit_id=$1 AND s.day=${tomorrow} FOR UPDATE`,
-      [visitId],
+    const current = await booking(q, visitId)
+    if (
+      input.previousId &&
+      (current.last_response_id !== input.previousId || current.status !== 'awaiting_details')
     )
-    if (!current) throw Error('Booking is no longer scheduled.')
+      throw Error('Conversation has changed. Refresh the desk.')
     if (current.do_not_call) throw Error('Calls blocked by customer preference.')
     const stop = flags(reply).stop
     if (stop) await q('UPDATE customers SET do_not_call=true WHERE id=$1', [current.customer_id])
@@ -166,52 +172,17 @@ export async function commit(store, state) {
         'urgent',
       )
     }
-    let released = false
-    if (decision.status === 'cancelled') {
-      await q('DELETE FROM schedule WHERE visit_id=$1', [visitId])
-      released = true
-    } else if (decision.status === 'confirmed') {
-      const requested = slots.indexOf(details.preferredSlot)
-      if (requested === current.slot && key === '3') {
-        decision = review(
-          'Requested time matches the original booking. Check the intended change.',
-          'A coordinator will clarify the new time.',
-        )
-      } else if (requested !== current.slot) {
-        const [tech] = await q(
-          `SELECT id FROM technicians WHERE NOT EXISTS
-          (SELECT 1 FROM schedule WHERE day=${tomorrow} AND technician_id=technicians.id AND slot=$1)
-          ORDER BY id LIMIT 1`,
-          [requested],
-        )
-        if (!tech)
-          decision = review(
-            'All technicians are booked for ' + details.preferredSlot + '. Original slot held.',
-            language(reply) === 'hi'
-              ? 'यह समय उपलब्ध नहीं है। टीम अन्य समय बताएगी।'
-              : 'That time is full. A coordinator will offer alternatives.',
-          )
-        else {
-          await q('UPDATE schedule SET technician_id=$1,slot=$2 WHERE visit_id=$3', [
-            tech.id,
-            requested,
-            visitId,
-          ])
-          decision.status = 'rescheduled'
-          decision.reason = 'Moved to the requested open window, ' + details.preferredSlot + '.'
-          released = true
-        }
-      }
+    const requested = slots.indexOf(details?.preferredSlot)
+    if (decision.status === 'confirmed' && requested === current.slot && key === '3') {
+      decision = review(
+        'Requested time matches the original booking. Check the intended change.',
+        'A coordinator will clarify the new time.',
+      )
     }
-    if (released) {
-      decision.promoted = await fillVacancy(q, current)
-      decision.reason += decision.promoted
-        ? ' ' + decision.promoted + ' takes the freed slot from the waitlist.'
-        : ' No one waiting.'
-    }
-    const transcript = [{ role: 'agent', text: greeting }]
-    if (key !== 'none') transcript.push({ role: 'customer', text: 'Pressed ' + key })
-    if (reply && choice[key]) transcript.push({ role: 'agent', text: choice[key] })
+    decision = await allocate(q, current, decision, requested, language(reply) === 'hi')
+    const transcript = previous ? [...previous.transcript] : [{ role: 'agent', text: greeting }]
+    if (!previous && key !== 'none') transcript.push({ role: 'customer', text: 'Pressed ' + key })
+    if (!previous && reply && choice[key]) transcript.push({ role: 'agent', text: choice[key] })
     if (reply) transcript.push({ role: 'customer', text: reply })
     if (decision.message) transcript.push({ role: 'agent', text: decision.message })
     const doc = {
@@ -221,20 +192,24 @@ export async function commit(store, state) {
       createdAt: new Date().toISOString(),
       key,
       transcript,
+      conversationId: previous?.conversationId ?? id,
+      turn: (previous?.turn ?? 0) + 1,
+      previousId: input.previousId ?? null,
       details: details ?? null,
       faq: faq ?? null,
       decision,
       route: [...route, ...(decision.handoff ? ['human'] : [])],
     }
-    await q('UPDATE visits SET status=$1,reason=$2 WHERE id=$3', [
-      decision.status,
-      decision.reason,
-      visitId,
-    ])
     await q(
       'INSERT INTO call_responses(id,visit_id,keypress,reply,outcome,reason) VALUES ($1,$2,$3,$4,$5,$6)',
       [id, visitId, key, reply, decision.status, decision.reason],
     )
+    await q('UPDATE visits SET status=$1,reason=$2,last_response_id=$3 WHERE id=$4', [
+      decision.status,
+      decision.reason,
+      id,
+      visitId,
+    ])
     await q('INSERT INTO outbox VALUES ($1,$2::jsonb)', [id, JSON.stringify(doc)])
     return doc
   })

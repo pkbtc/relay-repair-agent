@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "demo": "node src/server.js --demo",
+    "speech": "node --input-type=module -e \"import {loadSpeech} from './src/speech.js'; await loadSpeech(); console.log('Whisper ready')\"",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "cases": "node scripts/cases.js",
     "trace": "node --env-file-if-exists=.env scripts/trace.js"

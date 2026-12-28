@@ -130,16 +130,37 @@ export async function openStore({ isolated = false } = {}) {
       const waiting = await rows(`SELECT c.name,c.appliance FROM waiting_list w JOIN customers c
         ON w.customer_id=c.id WHERE w.day=${tomorrow} AND NOT taken ORDER BY position`)
       const history = await calls.find({ day }).sort({ createdAt: -1 }).toArray()
-      const handoffs = await calls
+      const escalated = await calls
         .find({ day, 'decision.handoff': true })
         .sort({ createdAt: -1 })
         .toArray()
-      return { day, schedule, waiting, history, handoffs, slots, sql: scheduleSQL }
+      const resolutions = await rows(`SELECT r.* FROM resolutions r
+        JOIN call_responses cr ON cr.id=r.response_id JOIN visits v ON v.id=cr.visit_id
+        WHERE v.day=${tomorrow}`)
+      const current = new Set(schedule.map((v) => v.last_response_id))
+      const closed = new Set(resolutions.map((r) => r.response_id))
+      const handoffs = escalated
+        .filter((d) => current.has(d._id) && !closed.has(d._id))
+        .sort(
+          (a, b) =>
+            Number(b.decision.priority === 'urgent') - Number(a.decision.priority === 'urgent'),
+        )
+      return {
+        day,
+        schedule,
+        waiting,
+        history,
+        handoffs,
+        escalated,
+        resolutions,
+        slots,
+        sql: scheduleSQL,
+      }
     }
     async function reset() {
       if (!isolated) throw Error('Only disposable test databases can be reset.')
       await db.exec(
-        'TRUNCATE outbox,call_responses,schedule,waiting_list,visits,customers,technicians RESTART IDENTITY',
+        'TRUNCATE resolutions,outbox,call_responses,schedule,waiting_list,visits,customers,technicians RESTART IDENTITY',
       )
       await calls.deleteMany({})
       await db.transaction(seed)

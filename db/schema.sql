@@ -30,3 +30,16 @@ CREATE TABLE IF NOT EXISTS call_responses (
 CREATE TABLE IF NOT EXISTS outbox (
   id uuid PRIMARY KEY REFERENCES call_responses, payload jsonb NOT NULL
 );
+
+-- Keep existing installations usable after upgrading from the single-turn demo.
+ALTER TABLE visits ADD COLUMN IF NOT EXISTS last_response_id uuid REFERENCES call_responses(id);
+UPDATE visits v SET last_response_id = (
+  SELECT id FROM call_responses WHERE visit_id=v.id ORDER BY created_at DESC LIMIT 1
+) WHERE last_response_id IS NULL;
+
+CREATE TABLE IF NOT EXISTS resolutions (
+  response_id uuid PRIMARY KEY REFERENCES call_responses,
+  action text NOT NULL CHECK (action IN ('confirm','move','cancel','hold')),
+  note text NOT NULL, outcome text NOT NULL, reason text NOT NULL,
+  resolved_at timestamptz NOT NULL DEFAULT now()
+);

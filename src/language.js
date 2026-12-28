@@ -70,15 +70,15 @@ async function nearest(text, type) {
 
 // Only quote a retrieved document when both similarity and topic agree.
 const allowedTopics = {
-  inspection: /inspection|diagnos|visit|जाँच|जांच|विजिट|विज़िट/i,
-  hours: /hours|timings|open|when|घंटे|समय/i,
+  inspection: /inspection|diagnos|visit|jaanch|checkup|जाँच|जांच|विजिट|विज़िट/i,
+  hours: /hours|timings|open|when|samay|घंटे|समय/i,
   payment: /upi|payment|pay\b|cash|भुगतान|नकद/i,
   cancellation: /cancel|रद्द/i,
 }
 export const retrieve = RunnableLambda.from(async (text) => {
   const hit = await nearest(text, 'faq')
   const unsafe =
-    /repair (?:price|cost|charge)|cost (?:to|of) (?:the )?repair|warranty|refund|discount|card|मरम्मत|कितना खर्च/i.test(
+    /repair (?:price|cost|charge)|cost (?:to|of) (?:the )?repair|warranty|refund|discount|card|repair.*(?:kitn|kharch)|(?:kitn|kharch).*repair|मरम्मत|कितना खर्च/i.test(
       text,
     )
   const doc =
@@ -89,31 +89,84 @@ export const retrieve = RunnableLambda.from(async (text) => {
 }).withConfig({ runName: 'Retrieve grounded FAQ' })
 
 export const language = (text) => (/[\u0900-\u097F]/.test(text) ? 'hi' : 'en')
-export function timeSlot(text) {
-  const t = text
+const numberWords = {
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  nau: 9,
+  das: 10,
+  gyarah: 11,
+  barah: 12,
+  do: 2,
+  teen: 3,
+  chaar: 4,
+  char: 4,
+  paanch: 5,
+  panch: 5,
+  नौ: 9,
+  दस: 10,
+  ग्यारह: 11,
+  बारह: 12,
+  एक: 1,
+  दो: 2,
+  तीन: 3,
+  चार: 4,
+  पांच: 5,
+  पाँच: 5,
+  छह: 6,
+}
+function normalizeTime(text) {
+  return text
     .toLowerCase()
+    .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 2406))
+    .replace(/[\p{L}\p{M}]+/gu, (w) => (Object.hasOwn(numberWords, w) ? String(numberWords[w]) : w))
     .replace(/[.]/g, '')
-    .replace(/\s*[-–]\s*|\s+to\s+| से /g, '-')
+    .replace(/([ap])\s+m\b/g, '$1m')
+    .replace(/subah|morning|सवेरे/g, 'सुबह')
+    .replace(/shaam|sham|evening/g, 'शाम')
+    .replace(/dopahar|dophar|dopaher|afternoon/g, 'दोपहर')
+    .replace(/\s*[-–]\s*|\s+(?:to|se|से)\s+/g, '-')
     .replace(/\b(9|11)\s*am-/g, '$1-')
     .replace(/\b(2|4)\s*pm-/g, '$1-')
-  if (
-    /maybe|sometime|after lunch|around|शायद|कभी|बाद में|later|next week|परसों|\bor\b|या फिर|today|tonight|\b(?:9|10|11)\s*pm|\b[1-6]\s*am/.test(
-      t,
+}
+const vague =
+  /maybe|might|sometime|after lunch|around|शायद|कभी|बाद में|later|next week|परसों|\bor\b|या फिर|ya phir|today|tonight|shayad|lunch ke baad|ke baad|के बाद|after \d|before \d|not at|नहीं आ|raat|रात|\b(?:9|10|11)\s*pm|\b[1-6]\s*am/
+export function timeSlot(text) {
+  const t = normalizeTime(text)
+  if (vague.test(t)) return null
+  if (/:\d\d/.test(t) && !/^(?:[^:]*:00)*[^:]*$/.test(t)) return null
+  const ranges = t.match(/\b\d{1,2}-\d{1,2}\b/g)
+  if (ranges) {
+    if (
+      ranges.length !== 1 ||
+      /\d\s*(?:am|pm)/.test(t.replace(/\b\d{1,2}-\d{1,2}\s*(?:am|pm)?/, '')) ||
+      /शाम\s*9|सुबह\s*[24]\b/.test(t)
     )
-  )
-    return null
+      return null
+    return slots[['9-11', '11-1', '2-4', '4-6'].indexOf(ranges[0])] ?? null
+  }
   const patterns = [
-    /\b9(?:\s*am)?-11|\b(?:9|10)(?::00)?\s*am|सुबह\s*(?:9|९|10|१०)/,
-    /\b11(?:\s*am)?-1\b|\b11(?::00)?\s*am|\b12\s*pm|सुबह\s*(?:11|११)/,
-    /\b2(?:\s*pm)?-4|\b[23](?::00)?\s*pm|दोपहर\s*(?:2|२|3|३)/,
-    /\b4(?:\s*pm)?-6|\b[45](?::00)?\s*pm|शाम\s*(?:4|४|5|५)/,
+    /\b(?:9|10)(?::00)?\s*am\b|सुबह\s*(?:9|10)\b/,
+    /\b11(?::00)?\s*am\b|\b12\s*pm\b|सुबह\s*11\b|दोपहर\s*12\b/,
+    /\b[23](?::00)?\s*pm\b|दोपहर\s*[23]\b/,
+    /\b[45](?::00)?\s*pm\b|शाम\s*[45]\b/,
   ]
-  // Consume ranges first so the end time is not counted as a second request.
-  const range = t.match(/\b(?:9-11|11-1|2-4|4-6)\b/g)
-  if (range)
-    return range.length === 1 ? slots[['9-11', '11-1', '2-4', '4-6'].indexOf(range[0])] : null
   const matches = slots.filter((_, i) => patterns[i].test(t))
   return matches.length === 1 ? matches[0] : null
+}
+export function ambiguousTime(text) {
+  const t = normalizeTime(text)
+  return (
+    vague.test(t) ||
+    (!timeSlot(text) && /(?:\d\s*(?:am|pm|baje|बजे)|सुबह|दोपहर|शाम|\d-\d|:\d\d)/.test(t))
+  )
 }
 
 const prompt = ChatPromptTemplate.fromMessages([
@@ -128,7 +181,12 @@ const prompt = ChatPromptTemplate.fromMessages([
 // from the reply so a missing address cannot be supplied by a language model.
 const extractive = RunnableLambda.from(async (messages) => {
   const reply = messages.toChatMessages().at(-1).content
+  // Speech transcripts often lack commas between a symptom and "X ke paas".
   const parts = reply
+    .replace(
+      /(रहा है|रही है|रहे हैं|खराब है|raha(?: hai)?|rahi(?: hai)?|kharab hai|cooling|leaking)\s+(?=[^,।.!?\n]{1,55}\s+(?:के |ke ))/gi,
+      '$1, ',
+    )
     .split(/[,;।\n.!?]+/)
     .map((s) => s.trim())
     .filter(Boolean)
@@ -141,16 +199,20 @@ const extractive = RunnableLambda.from(async (messages) => {
       ?.split(/\s+(?:at|from|between|for|\d)\b/i)[0]
       ?.trim() ||
     parts
-      .find((s) => /के पास|के सामने|के पीछे|के बगल/.test(s))
-      ?.replace(/के (?:पास|सामने|पीछे|बगल).*$/, '')
+      .find((s) =>
+        /के पास|के सामने|के पीछे|के बगल|\bke (?:paas|pas|saamne|samne|peeche|bagal)/i.test(s),
+      )
+      ?.replace(/(?:के (?:पास|सामने|पीछे|बगल)|\bke (?:paas|pas|saamne|samne|peeche|bagal)).*$/i, '')
       .trim()
-  const candidate = first.split(/\s+(?:near|beside|opposite|next to|at \d)/i)[0]
+  const symptom =
+    /cool|not heating|leak|broken|noisy|noise|not working|won't|doesn't|ठंड|खराब|आवाज़|टपक|नहीं (?:चल|हो|कर|रही|रहा)|आवाज|thand[ai]|kharab|kharaab|awaaz|awaz|paani|pani|tapak|nahi (?:chal|ho|kar)|garam|band hai/i
+  const candidate = (parts.find((p) => symptom.test(p)) || first).split(
+    /\s+(?:near|beside|opposite|next to|at \d)/i,
+  )[0]
   const hit = await nearest(candidate, 'issue')
   const problem =
-    hit.score >= 0.53 ||
-    /cool|leak|broken|noisy|noise|not working|won't|doesn't|ठंड|खराब|आवाज़|टपक|नहीं (?:चल|हो|कर)|आवाज/i.test(
-      candidate,
-    )
+    symptom.test(candidate) ||
+    (hit.score >= 0.53 && !(landmark && candidate.includes(landmark)) && !timeSlot(candidate))
       ? candidate
       : null
   return JSON.stringify({
